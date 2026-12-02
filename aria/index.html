@@ -499,7 +499,18 @@ document.addEventListener("input",e=>{ const f=e.target.dataset.f; if(!f||!S.her
 document.addEventListener("change",e=>{ if(e.target.id!=="imp") return; const file=e.target.files[0]; if(!file) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.hero||!d.perso) throw 0; S.perso[d.hero]=d.perso; S.hero=d.hero; save(); render(); toast("Carnet restauré"); }catch(err){ toast("Fichier illisible"); } }; r.readAsText(file); });
 
 /* ============ Cartes des lieux (débloquées par code du MJ) ============ */
-const LKEY="aria-lieux-v1";
+/* Scénario en cours : ?sc=<id> (sinon le dernier ouvert, sinon Jours de peste). Chaque scénario a ses lieux et ses codes ;
+   la fiche du héros (aria-carnet-v1) et le journal restent communs. Ajouter un scénario = une ligne dans SCENARIOS. */
+const SCENARIOS={
+  "jours-de-peste":{nom:"Jours de peste",json:"lieux.json",lkey:"aria-lieux-v1",
+    ic:{cabane:"🛖",aubepluie:"🌧️",pont:"🌉",malbouzon:"🏞️",manoir:"🏚️",cascade:"💧",vieille:"🏛️",archives:"📚",siege:"⛺",delivrance:"✨"}},
+  "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",
+    ic:{aria:"🏰",manoir:"🏚️",ruelle:"🌧️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
+};
+const SC=(()=>{ const q=new URLSearchParams(location.search).get("sc"); let d=null; try{d=localStorage.getItem("aria-sc");}catch(e){}
+  const n=SCENARIOS[q]?q:SCENARIOS[d]?d:"jours-de-peste"; try{localStorage.setItem("aria-sc",n);}catch(e){} return n; })();
+const SCJ=SCENARIOS[SC];
+const LKEY=SCJ.lkey;
 let L; try{L=JSON.parse(localStorage.getItem(LKEY)||"null");}catch(e){L=null;}
 if(!L||!L.found) L={found:{},cur:null,v:null};
 function lsave(){try{localStorage.setItem(LKEY,JSON.stringify(L));}catch(e){}}
@@ -511,7 +522,7 @@ let LDATA=null; const LKEYS={}, LURL={};
 const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function lieuxData(){
   if(LDATA) return LDATA;
-  const r=await fetch("lieux.json",{cache:"no-cache"}); LDATA=await r.json();
+  const r=await fetch(SCJ.json,{cache:"no-cache"}); LDATA=await r.json();
   if(L.v&&L.v!==LDATA.v){ // le MJ a mis les cartes à jour : on redéchiffre ce qui était déjà découvert
     for(const id of Object.keys(L.found)){ const p=await lieuDecrypt(L.found[id].code); if(p) L.found[p.id]={code:L.found[id].code,p}; else delete L.found[id]; }
   }
@@ -537,11 +548,11 @@ async function lieuImg(id,f){
 function lieuPlan(id){ const k="plan:"+id+":"+L.v; return LURL[k]||(LURL[k]=URL.createObjectURL(new Blob([L.found[id].p.plan],{type:"image/svg+xml"}))); }
 const lieuxTries=()=>Object.values(L.found).map(x=>x.p).filter(p=>p.kind!=="piece").sort((a,b)=>a.ordre-b.ordre);
 const piecesTries=()=>Object.values(L.found).map(x=>x.p).filter(p=>p.kind==="piece").sort((a,b)=>a.ordre-b.ordre);
-const lieuIcon=id=>({cabane:"🛖",aubepluie:"🌧️",pont:"🌉",malbouzon:"🏞️",manoir:"🏚️",cascade:"💧",vieille:"🏛️",archives:"📚",siege:"⛺",delivrance:"✨"})[id]||"📍";
+const lieuIcon=id=>SCJ.ic[id]||"📍";
 
 function vCarte(){
   const ls=lieuxTries(), ps=piecesTries(), cur=L.found[L.cur]?L.cur:null, seg=L.seg==="pieces"?"pieces":"carte";
-  let h=`<div class="sec"><h2>Enquête</h2>
+  let h=`<div class="sec"><h2>Enquête <small class="muted" style="font-size:.8rem;font-weight:400">· ${esc(SCJ.nom)}</small></h2>
   <div class="card"><p class="small muted" style="margin:0 0 8px">Quand vous découvrez un lieu ou un document, le MJ vous donne un code à 3 chiffres.</p>
     <div class="row"><input id="lcode" class="codein grow" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="···" aria-label="Code donné par le MJ"><button class="btn p" data-act="lunlock" style="min-height:56px">Révéler</button></div></div>
   <div class="seg"><button class="${seg==="carte"?"on":""}" data-act="lseg" data-s="carte">🗺️ Carte · ${ls.length}</button><button class="${seg==="pieces"?"on":""}" data-act="lseg" data-s="pieces">📜 Pièces · ${ps.length}</button></div>`;

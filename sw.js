@@ -1,8 +1,8 @@
 // Cache hors ligne de tout le site (accueil, Aria, Channel Fear…).
 // publier.sh change VERSION à chaque mise en ligne pour forcer la mise à jour des téléphones.
-const VERSION = "aria-20261128-0011";
+const VERSION = "aria-20261202-2322";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "mj/", "mj/index.html",
-  "aria/", "aria/index.html", "aria/manifest.webmanifest", "aria/icon-192.png", "aria/campagne.json", "aria/lieux.json", "aria/achats.json", "aria/monde.jpg",
+  "aria/", "aria/index.html", "aria/manifest.webmanifest", "aria/icon-192.png", "aria/campagne.json", "aria/lieux.json", "aria/lieux-academie.json", "aria/achats.json", "aria/monde.jpg",
   "aria/mj/", "aria/mj/index.html", "aria/mj/manifest.webmanifest",
   "channel-fear/", "channel-fear/index.html", "channel-fear/manifest.webmanifest", "channel-fear/icon-192.png", "channel-fear/episodes.json",
   "channel-fear/mj/", "channel-fear/mj/index.html", "channel-fear/mj/manifest.webmanifest"];
@@ -22,7 +22,7 @@ self.addEventListener("fetch", e => {
   // Ambiances sonores du MJ : gérées par l'appli MJ elle-même, jamais préchargées chez les joueurs.
   if (url.pathname.includes("/sons/")) { e.respondWith(caches.match(req).then(r => r || fetch(req))); return; }
   // Pages des livres (MJ, chiffrées, noms uniques par contenu) : cache dédié.
-  if (url.pathname.includes("/mj/livre/")) {
+  if (url.pathname.includes("/mj/livre")) {
     e.respondWith(caches.open("aria-livre").then(c => c.match(req).then(r => r || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }

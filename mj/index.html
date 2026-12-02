@@ -31,6 +31,19 @@ h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mu
 .jeu .genre{padding-right:84px;font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:var(--c-acc);font-weight:600}
 .jeu .acc{margin:8px 0 0;font-size:.92rem;opacity:.85}
 .jeu .nb{position:absolute;right:16px;top:16px;font-size:.75rem;opacity:.7}
+.grp{border:1px solid var(--line);border-radius:18px;margin:0 0 16px;color:var(--c-ink);background:var(--c-bg);position:relative;overflow:hidden}
+.grp::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--c-acc) 20%,transparent),transparent 55%);pointer-events:none}
+.grp .gh{padding:16px 18px 10px;position:relative;z-index:1}
+.grp .gh .nom{font-size:1.9rem;line-height:1.05;margin:2px 0 2px;letter-spacing:.02em}
+.grp .gh .genre{padding-right:84px;font-size:.72rem;text-transform:uppercase;letter-spacing:.16em;color:var(--c-acc);font-weight:600}
+.grp .gh .acc{margin:4px 0 0;font-size:.88rem;opacity:.8}
+.grp .gh .nb{position:absolute;right:16px;top:16px;font-size:.75rem;opacity:.7}
+.grp .liste{padding:0 10px 10px;position:relative;z-index:1}
+.grp .sc{background:color-mix(in srgb,var(--c-ink) 7%,transparent);border-color:color-mix(in srgb,var(--c-ink) 16%,transparent);color:var(--c-ink);display:flex;gap:12px;align-items:center}
+.grp .sc .tx{flex:1;min-width:0}
+.grp .sc small{color:var(--c-acc);opacity:.95}
+.grp .sc .go-i{font-size:1.3rem;opacity:.6}
+.grp .sc .encours{display:inline-block;margin-top:6px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--c-acc);border:1px solid color-mix(in srgb,var(--c-acc) 60%,transparent);border-radius:99px;padding:1px 8px}
 .sc{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;color:var(--ink);font:inherit;cursor:pointer}
 .sc b{font-size:1.15rem;display:block}
 .sc small{color:var(--mute);display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
@@ -61,7 +74,7 @@ h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mu
 </div>
 <div id="toast"></div>
 <script>
-const JEUX=[{"id":"aria","nom":"Aria","genre":"Fantasy médiévale","accroche":"Royaume d'Aria · magie, intrigues et vieilles légendes.","couleurs":{"fond":"#1b140c","encre":"#f1e4c6","accent":"#dcaa4a"},"police":"'Cormorant Garamond',Georgia,serif","scenarios":[{"id":"jours-de-peste","nom":"Jours de peste","type":"Prélude 2 · one-shot ~4 h","resume":"Une épidémie, un village qui se meurt et un seigneur qui se fait attendre.","joueurs":"aria/","mj":"aria/mj/","etatMj":{"cles":["aria-grimoire-mj-v1"],"garder":["precedemment"]},"etatJoueurs":{"cles":["aria-carnet-v1","aria-lieux-v1"]}}]},{"id":"channel-fear","nom":"Channel Fear","genre":"Horreur contemporaine · found footage","accroche":"Une équipe de télé-réalité paranormale sillonne les États-Unis… et disparaît.","couleurs":{"fond":"#0b0b0c","encre":"#ecebe6","accent":"#e0322b"},"police":"Oswald,'Arial Narrow',sans-serif","scenarios":[{"id":"s01e02","nom":"Samsara, les animaux fantômes","type":"Saison 1 · épisode 2 · ~2 h","resume":"Au Kansas, un couple jure que les fantômes de leurs animaux de compagnie hantent leur maison. Rendez-vous demain, 8 h.","joueurs":"channel-fear/?ep=s01e02","mj":"channel-fear/mj/?ep=s01e02","etatMj":{"cles":["cf-regie-v1-s01e02"]},"etatJoueurs":{"cles":["cf-carnet-v1"]}}]}];
+const JEUX=[{"id":"aria","nom":"Aria","genre":"Fantasy médiévale","accroche":"Royaume d'Aria · magie, intrigues et vieilles légendes.","couleurs":{"fond":"#1b140c","encre":"#f1e4c6","accent":"#dcaa4a"},"police":"'Cormorant Garamond',Georgia,serif","scenarios":[{"id":"jours-de-peste","nom":"Jours de peste","type":"Prélude 2 · one-shot ~4 h","resume":"Une épidémie, un village qui se meurt et un seigneur qui se fait attendre.","joueurs":"aria/?sc=jours-de-peste","mj":"aria/mj/?sc=jours-de-peste","etatMj":{"cles":["aria-grimoire-mj-v1"],"garder":["precedemment"]},"etatJoueurs":{"cles":["aria-carnet-v1","aria-lieux-v1"]}},{"id":"academie","nom":"L'Académie d'Aria","type":"Livre de base · one-shot ~4 h","resume":"Un vieux mage à l'agonie, une course dans la nuit… et les portes de la plus grande académie de magie du monde.","joueurs":"aria/?sc=academie","mj":"aria/mj/?sc=academie","etatMj":{"cles":["aria-grimoire-mj-v1-academie"],"garder":["precedemment"]},"etatJoueurs":{"cles":["aria-lieux-v1-academie"]}}]},{"id":"channel-fear","nom":"Channel Fear","genre":"Horreur contemporaine · found footage","accroche":"Une équipe de télé-réalité paranormale sillonne les États-Unis… et disparaît.","couleurs":{"fond":"#0b0b0c","encre":"#ecebe6","accent":"#e0322b"},"police":"Oswald,'Arial Narrow',sans-serif","scenarios":[{"id":"s01e02","nom":"Samsara, les animaux fantômes","type":"Saison 1 · épisode 2 · ~2 h","resume":"Au Kansas, un couple jure que les fantômes de leurs animaux de compagnie hantent leur maison. Rendez-vous demain, 8 h.","joueurs":"channel-fear/?ep=s01e02","mj":"channel-fear/mj/?ep=s01e02","etatMj":{"cles":["cf-regie-v1-s01e02"]},"etatJoueurs":{"cles":["cf-carnet-v1"]}}]}];
 const MODE="mj";          // "joueur" (racine du site) ou "mj" (site/mj/)
 const RACINE=MODE==="mj"?"../":"./";      // liens du catalogue relatifs à la racine du site
 const KEY="table-accueil-"+MODE;
@@ -83,17 +96,18 @@ function theme(j){return `--c-bg:${j.couleurs.fond};--c-ink:${j.couleurs.encre};
 
 function render(){
   $("#titre").innerHTML=MODE==="mj"?'Grimoire <span class="mjtag">MJ</span>':'Grimoire <span class="mjtag pj">PJ</span>';
-  $("#sous").textContent=MODE==="mj"?"Choisis le jeu, puis le scénario à mener.":"Choisis ton jeu, puis le scénario de la soirée.";
+  $("#sous").textContent=MODE==="mj"?"Choisis le scénario à mener.":"Choisis le scénario de la soirée.";
   const j=jeu(st.jeu), s=scen(j,st.sc);
-  let h=`<nav class="etapes"><button class="${!j?"on":""}" data-go="0">1 · Jeu</button><button class="${j&&!s?"on":""}" data-go="1" ${j?"":"disabled"}>2 · Scénario</button><button class="${s?"on":""}" ${s?"":"disabled"}>3 · ${MODE==="mj"?"Mener":"Jouer"}</button></nav>`;
-  if(!j){
+  let h=`<nav class="etapes"><button class="${!s?"on":""}" data-go="0">1 · Scénario</button><button class="${s?"on":""}" ${s?"":"disabled"}>2 · ${MODE==="mj"?"Mener":"Jouer"}</button></nav>`;
+  if(!s){
     const dj=dernier&&jeu(dernier.jeu), ds=scen(dj,dernier&&dernier.sc);
     if(ds) h+=`<a class="reprendre" href="${lienDe(dj,ds,MODE)}"><span class="i">▶</span><span><b>Reprendre : ${esc(dj.nom)} — ${esc(ds.nom)}</b><small>${MODE==="mj"?"Espace MJ":"Mon carnet"} · dernière partie ouverte</small></span></a>`;
     if(ds&&partieEnCours(ds)) h+=`<button class="effacer" data-suppr="${dj.id}|${ds.id}">🗑 Supprimer ${MODE==="mj"?"la":"ma"} partie en cours et repartir de zéro</button>`;
-    h+=`<h2>Jeux de rôle</h2>`+JEUX.map(x=>`<button class="jeu" style="${theme(x)}" data-jeu="${x.id}"><span class="nb">${x.scenarios.length} scénario${x.scenarios.length>1?"s":""}</span><div class="genre">${esc(x.genre)}</div><div class="nom" style="font-family:${x.police}">${esc(x.nom)}</div><p class="acc">${esc(x.accroche)}</p></button>`).join("");
-  } else if(!s){
-    h+=`<button class="jeu" style="${theme(j)};padding:14px 18px" data-go="0"><div class="genre">← Changer de jeu</div><div class="nom" style="font-family:${j.police};font-size:1.6rem">${esc(j.nom)}</div></button>`;
-    h+=`<h2>Scénarios</h2>`+j.scenarios.map(x=>`<button class="sc" data-sc="${x.id}"><small>${esc(x.type)}</small><b>${esc(x.nom)}</b><span>${esc(x.resume)}</span></button>`).join("");
+    // Un sous-groupe par jeu, ses scénarios dessous (ajouter un jeu ou un scénario : accueil/jeux.mjs)
+    h+=`<h2>Mes scénarios</h2>`+JEUX.map(x=>`<section class="grp" style="${theme(x)}" aria-label="${esc(x.nom)}">
+      <div class="gh"><span class="nb">${x.scenarios.length} scénario${x.scenarios.length>1?"s":""}</span><div class="genre">${esc(x.genre)}</div><div class="nom" style="font-family:${x.police}">${esc(x.nom)}</div><p class="acc">${esc(x.accroche)}</p></div>
+      <div class="liste">${x.scenarios.map(y=>`<button class="sc" data-jeu="${x.id}" data-sc="${y.id}"><span class="tx"><small>${esc(y.type)}</small><b style="font-family:${x.police}">${esc(y.nom)}</b><span>${esc(y.resume)}</span>${partieEnCours(y)?`<span class="encours">● partie en cours</span>`:""}</span><span class="go-i">›</span></button>`).join("")}</div>
+    </section>`).join("");
   } else {
     h+=`<div class="choix" style="${theme(j)};background:var(--c-bg);color:var(--c-ink)">
       <div class="genre" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;color:var(--c-acc);font-weight:600">${esc(j.nom)} · ${esc(s.type)}</div>
@@ -107,7 +121,7 @@ function render(){
       h+=`<a class="go p" style="background:var(--c-acc);color:var(--c-bg)" href="${lienDe(j,s,"joueur")}" data-memo>Ouvrir mon carnet</a>`;
       if(partieEnCours(s)) h+=`<button class="go g" style="color:#ff8a80;border-color:#ff8a8066" data-suppr="${j.id}|${s.id}">🗑 Supprimer ma partie en cours</button>`;
     }
-    h+=`<button class="go g" style="color:var(--c-ink)" data-go="1">← Autre scénario</button></div>`;
+    h+=`<button class="go g" style="color:var(--c-ink)" data-go="0">← Autre scénario</button></div>`;
   }
   $("#app").innerHTML=h;
   $("#bas").innerHTML=MODE==="mj"?`<button class="go g" style="color:var(--c-ink);margin:0 0 10px" data-copie="../">📲 Copier le lien d'installation du Grimoire PJ</button><br><a href="../">Accueil des joueurs</a>`:"";
@@ -120,10 +134,8 @@ document.addEventListener("click",e=>{
     if(!confirm("Supprimer la partie en cours de « "+s.nom+" » ?\n\n"+quoi+" seront effacés sur cet appareil. C'est définitif."+garde)) return;
     supprimerPartie(s); if(dernier&&dernier.jeu===ij&&dernier.sc===is){ dernier=null; try{localStorage.removeItem(KEY);}catch(_){} }
     toast("Partie supprimée · prête à repartir de zéro"); render(); return; }
-  if(b.dataset.jeu){ st={jeu:b.dataset.jeu,sc:null}; const j=jeu(st.jeu); if(j.scenarios.length===1) st.sc=j.scenarios[0].id; }
-  else if(b.dataset.sc) st.sc=b.dataset.sc;
+  if(b.dataset.sc) st={jeu:b.dataset.jeu,sc:b.dataset.sc};
   else if(b.dataset.go==="0") st={jeu:null,sc:null};
-  else if(b.dataset.go==="1"){ st.sc=null; }
   else if(b.dataset.copie){ const url=new URL(b.dataset.copie,location.href).href; (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>toast("Lien copié")).catch(()=>prompt("Lien joueurs :",url)); return; }
   else if(b.hasAttribute("data-memo")){ try{localStorage.setItem(KEY,JSON.stringify(st));}catch(_){} return; }
   render(); scrollTo(0,0);
