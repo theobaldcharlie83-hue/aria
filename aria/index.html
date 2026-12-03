@@ -163,13 +163,14 @@ details.acc>.in{padding:0 14px 14px}
 .trans p{margin:.45em 0 0}
 .docimg{display:block;max-width:100%;max-height:62vh;width:auto;margin:0 auto;border-radius:6px;cursor:zoom-in;background:#efe2c2}
 </style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("aria-theme-v2")==="light"?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}</script>
 </head>
 <body>
 <header class="top hidden" id="top"><div class="wrap">
   <button class="herosw" data-act="switch" aria-label="Changer de personnage" title="Changer de personnage"><span class="emb" id="emb">?</span><span class="who"><b id="whoName">—</b><small id="whoClass"></small></span></button>
   <div class="hpbox"><b id="hpTop">–</b><small>PV</small></div>
   <button class="ibtn" id="btnMonde" aria-label="Carte du monde" title="Carte du monde">🌍</button>
-  <button class="ibtn" id="btnTheme" aria-label="Changer de thème">◐</button>
+  <button class="ibtn" id="btnAccueil" aria-label="Choisir un autre scénario" title="Choisir un autre scénario">🏠</button>
 </div></header>
 <main class="wrap" id="main"></main>
 <nav class="tabs hidden" id="tabs">
@@ -246,8 +247,12 @@ function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");cl
 function openSheet(html){$("#sheet").innerHTML=html;$("#sheet").classList.add("show");$("#scrim").classList.add("show");}
 function closeSheet(){$("#sheet").classList.remove("show");$("#scrim").classList.remove("show");}
 $("#scrim").onclick=closeSheet;
-function applyTheme(){const t=localStorage.getItem("aria-theme");if(t)document.documentElement.dataset.theme=t;}
-$("#btnTheme").onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const n=cur==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("aria-theme",n);}catch(e){}};
+// Thème : sombre pour tout le monde par défaut ; le mode clair se choisit dans Fiche › Réglages.
+// (Nouvelle clé « aria-theme-v2 » : l'ancien choix fait avec le bouton ◐ est oublié.)
+function themeCur(){let t=null;try{t=localStorage.getItem("aria-theme-v2");}catch(e){} return t==="light"?"light":"dark";}
+function applyTheme(){document.documentElement.dataset.theme=themeCur();}
+// Bouton 🏠 : retour à l'accueil du site (choix du jeu et du scénario)
+$("#btnAccueil").onclick=()=>{location.href="../";};
 
 /* ============ Rendu ============ */
 function render(){
@@ -303,6 +308,7 @@ function vFiche(){
   </div></details>
   <details class="acc"><summary>Réglages</summary><div class="in">
     <div class="row"><button class="btn" data-act="export">⬇ Sauvegarder mon carnet</button><label class="btn" style="display:inline-flex;align-items:center">⬆ Restaurer<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+    <div class="hr"></div><div class="row"><span class="grow">Affichage</span><button class="btn s" data-act="theme">${themeCur()==="dark"?"☀ Passer en mode clair":"🌙 Revenir au mode sombre"}</button></div>
     <div class="hr"></div><button class="btn s" data-act="switch">Changer de personnage</button> <button class="btn s d" data-act="reset">Remettre la fiche à zéro</button>
   </div></details></div>`;
 }
@@ -492,6 +498,7 @@ document.addEventListener("click",e=>{
     case "cast": { const r=rnd(100), ok=r<=p.mort; const before=p.mort; p.mort=ok?0:Math.max(0,p.mort-10); save(); render(); $("#castOut").innerHTML=`${dd(r)} sous ${before} : ${ok?'<span class="ok">le sort est lancé !</span>':'<span class="ko">raté (−10 points de mort)</span>'}`; return; }
     case "dmg": case "dx": { const m=b.dataset.d.match(/(\d*)d(\d+)\s*([+-]\d+)?/); if(!m) return; let t=0,rs=[]; for(let i=0;i<+(m[1]||1);i++){const x=rnd(+m[2]);rs.push(x);t+=x;} t+=+(m[3]||0); const out=$(a==="dmg"?"#dmgOut":"#dOut"); out.textContent=t; if(a==="dx") $("#dMsg").textContent=b.dataset.d+(rs.length>1||m[3]?" ("+rs.join("+")+(m[3]||"")+")":""); return; }
     case "d100": { const r=rnd(100), sk=+$("#dSk").value; $("#dOut").textContent=dd(r); $("#dMsg").innerHTML=(sk?(r<=sk?'<span class="ok">Réussite</span>':'<span class="ko">Échec</span>')+" sous "+sk:"")+(r<=5?' <span class="crit">· critique !</span>':r>=96?' <span class="ko">· échec critique</span>':""); return; }
+    case "theme": { const n=themeCur()==="dark"?"light":"dark"; try{localStorage.setItem("aria-theme-v2",n);}catch(e){} applyTheme(); b.textContent=n==="dark"?"☀ Passer en mode clair":"🌙 Revenir au mode sombre"; return; }
     case "export": { const blob=new Blob([JSON.stringify({app:"carnet-aria",hero:S.hero,perso:S.perso[S.hero]},null,2)],{type:"application/json"}); const u=URL.createObjectURL(blob); const l=document.createElement("a"); l.href=u; l.download="carnet-"+S.hero+".json"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),1500); return; }
     default: return;
   }
