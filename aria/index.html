@@ -37,6 +37,7 @@ button{cursor:pointer}
 .emb{width:40px;height:40px;border-radius:50%;background:var(--card2);border:1px solid var(--gold);display:grid;place-items:center;font-size:1.3rem;flex:none}
 .herosw{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .herosw .emb{position:relative}
+.emb.ph{background-color:#e9dcc0;background-repeat:no-repeat;background-size:290%;background-position:50% 6%;font-size:0}
 .herosw .emb::after{content:"⇄";position:absolute;right:-4px;bottom:-4px;width:17px;height:17px;border-radius:50%;background:var(--gold);color:var(--bg);font-size:.68rem;line-height:17px;text-align:center;font-weight:700}
 .herosw:active .emb{transform:scale(.94)}
 .who{flex:1;min-width:0;display:block}.who b{font-family:var(--serif);font-size:1.25rem;display:block;line-height:1.1}.who small{color:var(--mute);font-size:.75rem}
@@ -73,8 +74,12 @@ textarea{min-height:80px;resize:vertical}
 .skill .l{font-size:.7rem;color:var(--mute)}
 .skill.hi .v{color:var(--gold)}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pick button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:left;min-height:150px;display:flex;flex-direction:column;gap:6px}
-.pick button .e{font-size:2rem}
+.pick button{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 0 12px;text-align:left;min-height:150px;display:flex;flex-direction:column;gap:4px;overflow:hidden;cursor:pointer}
+.pick button:active{transform:scale(.98)}
+.pick button .e{font-size:2rem;padding:12px 12px 0}
+.pick button .por{display:block;width:100%;aspect-ratio:300/440;object-fit:cover;background:#e9dcc0;border-bottom:2px solid var(--gold);margin-bottom:6px}
+.pick button b,.pick button small{padding:0 10px}
+.pick .vu{font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);padding:0 10px}
 .pick button b{font-family:var(--serif);font-size:1.2rem}
 .pick button small{color:var(--mute);font-size:.78rem;line-height:1.35}
 .item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dotted var(--line)}
@@ -191,6 +196,7 @@ details.acc>.in{padding:0 14px 14px}
 <script>
 /* ============ Personnages ============ */
 const COMP=[["Artisanat, construire","DEX/INT"],["Combat rapproché","FOR/DEX"],["Combat à distance","DEX/INT"],["Connaissance de la nature","DEX/INT"],["Connaissance des secrets","INT/CHA"],["Courir, sauter","DEX/END"],["Discrétion","DEX/CHA"],["Droit","INT/CHA"],["Esquiver","DEX/INT"],["Intimider","FOR/CHA"],["Lire, écrire","INT/CHA"],["Mentir, convaincre","INT/CHA"],["Perception","INT/CHA"],["Piloter","DEX/END"],["Psychologie","END/INT"],["Réflexes","DEX/INT"],["Serrures et pièges","DEX/END"],["Soigner","INT/CHA"],["Survie","END/INT"],["Voler","DEX/INT"]];
+const PORTRAIT=id=>"portraits/"+id+".jpg"; // illustrations des fiches officielles (Galerie de personnages d'Aria)
 const HEROS={
  reveka:{nom:"Reveka Cosovei",classe:"Sorcière du Kohest",emb:"🕷️",age:22,pv:12,prot:0,pouvoir:"mort",
   carac:{FOR:9,DEX:10,END:12,INT:16,CHA:13},armes:[["Bâton","1d6"]],
@@ -211,7 +217,12 @@ const HEROS={
   carac:{FOR:10,DEX:14,END:11,INT:14,CHA:11},armes:[["Dague","1d4"],["Hachette","1d6"]],
   comp:[70,60,70,60,60,70,60,60,70,50,60,60,60,60,60,70,70,60,50,70],spec:[],
   sac:["Dague","Hachette","Outils de crochetage","Passe-partout","Déguisement","Jeu de cartes truqué","Timbale (bonneteau)|3","Sifflet","Trousse de maquillage"],rois:427,
-  pitch:"Voleur jeté en prison avant même d'avoir volé quoi que ce soit : son spectacle de ménestrel était jugé trop mauvais."}
+  pitch:"Voleur jeté en prison avant même d'avoir volé quoi que ce soit : son spectacle de ménestrel était jugé trop mauvais."},
+ rustem:{nom:"Zavrazhny Rustem",classe:"Alchimiste",emb:"⚗️",age:21,pv:10,prot:0,pouvoir:"alchimie",
+  carac:{FOR:10,DEX:13,END:10,INT:14,CHA:13},armes:[["Fronde","1d6"]],
+  comp:[75,55,65,65,65,55,65,65,65,45,75,65,65,55,60,55,55,65,65,65],spec:[["Créer une potion",60],["Identifier une substance",40],["Magnétite capricieuse",50]],
+  sac:["Fronde","Besace","Fiole|5","Cire à cacheter","Feuille de parchemin|3","Plume d'oie","Pot d'encre","Boîte à ingrédients|5","Traité de météorologie"],rois:522,
+  pitch:"Jeune alchimiste aux poches pleines de fioles, qui a rejoint la compagnie sur la route d'Aria. Il attire le métal… quand ça veut bien marcher."}
 };
 const MAGIE={rangs:["2","3-6","7-8","9-10","Valet","Dame-Roi","As"],
  suits:{"♦":{nom:"Carreau",dom:"manipuler la matière existante",fx:["Pousser un caillou","Fermer une porte à distance","Renverser une carriole","Faire s'écrouler un mur","Faire s'écrouler une maison","Soulever un galion englouti","Faire tomber une météorite"]},
@@ -257,12 +268,14 @@ $("#btnAccueil").onclick=()=>{location.href="../";};
 /* ============ Rendu ============ */
 function render(){
   const m=$("#main");
+  // Un héros absent de ce scénario (ex. Honorin à l'académie) : retour au choix
+  if(S.hero&&SCJ.heros&&!SCJ.heros.includes(S.hero)){ S.hero=null; S.prev=null; save(); }
   if(!S.hero){ $("#top").classList.add("hidden"); $("#tabs").classList.add("hidden"); m.innerHTML=vPick(); return; }
   $("#top").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   const h=H(),p=P();
-  $("#emb").textContent=h.emb; $("#whoName").textContent=p.nom; $("#whoClass").textContent=h.classe;
+  { const e=$("#emb"); e.textContent=h.emb; e.classList.add("ph"); e.style.backgroundImage="url('"+PORTRAIT(S.hero)+"')"; } $("#whoName").textContent=p.nom; $("#whoClass").textContent=h.classe;
   $("#hpTop").innerHTML=`${p.pv}<span class="muted" style="font-size:.9rem">/${h.pv}</span>`;
-  const pw={mort:["💀","Magie"],cartes:["🃏","Magie"],combat:["⚔️","Combat"],ruses:["🗝️","Ruses"]}[h.pouvoir];
+  const pw={mort:["💀","Magie"],cartes:["🃏","Magie"],combat:["⚔️","Combat"],ruses:["🗝️","Ruses"],alchimie:["⚗️","Alchimie"]}[h.pouvoir];
   $("#powIcon").textContent=pw[0]; $("#powLab").textContent=pw[1];
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
   m.innerHTML=({fiche:vFiche,sac:vSac,pouvoir:vPouvoir,carte:vCarte,achat:vAchat,journal:vJournal,regles:vRegles})[S.tab]();
@@ -275,8 +288,8 @@ $("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.tab=b.d
 function vPick(){
   return `<div class="sec" style="padding-top:calc(24px + env(safe-area-inset-top))"><h1>Carnet d'Aria</h1>
   <p class="tagline muted" style="margin:6px 2px 18px">Choisissez votre héros. Votre carnet reste sur ce téléphone.</p>
-  ${S.prev&&HEROS[S.prev]&&S.perso[S.prev]?`<button class="btn s" data-act="choose" data-id="${S.prev}" style="margin:-6px 0 14px">← Revenir à ${esc(S.perso[S.prev].nom||HEROS[S.prev].nom)}</button>`:""}
-  <div class="pick">${Object.entries(HEROS).map(([id,h])=>`<button data-act="choose" data-id="${id}"><span class="e">${h.emb}</span><b>${esc(h.nom)}</b><small>${esc(h.classe)}</small><small>${esc(h.pitch)}</small></button>`).join("")}</div>
+  ${S.prev&&HEROS[S.prev]&&S.perso[S.prev]&&(!SCJ.heros||SCJ.heros.includes(S.prev))?`<button class="btn s" data-act="choose" data-id="${S.prev}" style="margin:-6px 0 14px">← Revenir à ${esc(S.perso[S.prev].nom||HEROS[S.prev].nom)}</button>`:""}
+  <div class="pick">${(SCJ.heros||Object.keys(HEROS)).filter(id=>HEROS[id]).map(id=>[id,HEROS[id]]).map(([id,h])=>`<button data-act="choose" data-id="${id}"><img class="por" src="${PORTRAIT(id)}" alt="" onerror="this.outerHTML='<span class=e>${h.emb}</span>'">${S.perso[id]?'<span class="vu">déjà commencé</span>':""}<b>${esc(h.nom)}</b><small>${esc(h.classe)}</small><small>${esc(h.pitch)}</small></button>`).join("")}</div>
   <p class="small muted" style="margin-top:18px">Sur iPhone : Partager → « Sur l'écran d'accueil ». Sur Android : menu ⋮ → « Installer l'application ». Le carnet marche ensuite sans réseau.</p></div>`;
 }
 
@@ -364,6 +377,13 @@ function vPouvoir(){
       <p class="small muted">Priez l'Araignée en silence, puis donnez la mort dans la minute qui suit. Jet réussi : le sort part et vos points de mort retombent à 0. Jet raté : vous perdez 10 points de mort.</p>
     </div>
     ${SORTS.map(([n,d])=>`<div class="card"><h3>${esc(n)}</h3><p class="small" style="margin:4px 0 0">${esc(d)}</p></div>`).join("")}</div>`;
+  }
+  if(h.pouvoir==="alchimie"){
+    return `<div class="sec"><h2>Alchimie</h2>
+    <div class="card"><h3>Créer une potion (${p.spec[0][1]} %)</h3><p class="small">Avec vos fioles et vos boîtes à ingrédients, vous préparez un remède ou une mixture. Dites au MJ ce que vous voulez obtenir : c'est lui qui fixe les ingrédients et le temps nécessaires.</p><button class="btn" data-act="roll" data-k="s0">🎲 Créer une potion</button></div>
+    <div class="card"><h3>Identifier une substance (${p.spec[1][1]} %)</h3><p class="small">Une odeur, un dépôt au fond d'un verre, une poudre inconnue : sentez, goûtez du bout de la langue… à vos risques.</p><button class="btn" data-act="roll" data-k="s1">🎲 Identifier</button></div>
+    <div class="card"><h3>Magnétite capricieuse (${p.spec[2][1]} %)</h3><p class="small">Vous attirez les objets métalliques dans un rayon de 10 m. <b class="ko">Échec</b> : l'effet s'inverse et vous subissez −20 % pour manipuler le moindre objet de métal.</p><button class="btn" data-act="roll" data-k="s2">🎲 Magnétite</button></div>
+    <div class="card"><h3>Combat</h3><p class="small">Pas d'armure : restez à distance. Esquiver ${p.comp[8]} %.</p><div class="row"><button class="btn" data-act="dmg" data-d="1d6">Fronde 1d6</button></div><div id="dmgOut" class="dice" style="margin-top:8px"></div></div></div>`;
   }
   if(h.pouvoir==="combat"){
     return `<div class="sec"><h2>Au combat</h2>
@@ -511,9 +531,9 @@ document.addEventListener("change",e=>{ if(e.target.id!=="imp") return; const fi
 /* Scénario en cours : ?sc=<id> (sinon le dernier ouvert, sinon Jours de peste). Chaque scénario a ses lieux et ses codes ;
    la fiche du héros (aria-carnet-v1) et le journal restent communs. Ajouter un scénario = une ligne dans SCENARIOS. */
 const SCENARIOS={
-  "jours-de-peste":{nom:"Jours de peste",json:"lieux.json",lkey:"aria-lieux-v1",
+  "jours-de-peste":{nom:"Jours de peste",json:"lieux.json",lkey:"aria-lieux-v1",heros:["reveka","honorin","calisse","basilis"],
     ic:{cabane:"🛖",aubepluie:"🌧️",pont:"🌉",malbouzon:"🏞️",manoir:"🏚️",cascade:"💧",vieille:"🏛️",archives:"📚",siege:"⛺",delivrance:"✨"}},
-  "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",
+  "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",heros:["reveka","rustem","calisse","basilis"],
     ic:{aria:"🏰",manoir:"🏚️",ruelle:"🌧️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
 };
 const SC=(()=>{ const q=new URLSearchParams(location.search).get("sc"); let d=null; try{d=localStorage.getItem("aria-sc");}catch(e){}
