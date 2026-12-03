@@ -263,7 +263,7 @@ function vCarte(){ const c=cartesEp(), L=carteLieux(), nb=k=>L.filter(x=>x.lieu.
   if(vue==="route"){ h+=`<div class="carte" id="carte">${EP().itineraire||""}</div><p class="small muted">Touchez la carte pour l'agrandir.</p>`;
     h+=`<details class="card code-box"><summary>🔓 Saisir un code</summary><div style="margin-top:8px">${padHtml()}</div></details>`; return h; }
   const ici=L.filter(x=>x.lieu.plan===vue);
-  h+=`<div class="carte" id="carte">${carteSvg(vue)}</div><p class="small muted">${vue==="int"?"Les objets s'animent quand le MJ vous donne leur code : touchez-les alors pour relire ce que vous avez vu.":"Chaque lieu visité apparaît quand le MJ vous donne son code. Touchez une pastille pour relire ce que vous y avez vu."} Touchez le fond pour agrandir.</p>`;
+  h+=`<div class="carte" id="carte">${carteSvg(vue)}</div><p class="small muted">Les pastilles grises sont ce que vous voyez d'ici. Approchez-vous pour examiner : le MJ vous donne alors un code, la pastille passe au jaune et se touche pour relire ce que vous avez vu. Touchez le fond pour agrandir.</p>`;
   h+=ici.length?ici.map(x=>`<div class="card" id="li-${x.code}"><button class="ind" style="background:none;border:0;padding:0" data-act="iOuvrir" data-code="${x.code}"><span class="badge">${esc(x.lieu.n)}</span><span style="flex:1"><b>${esc(x.titre)}</b><br><span class="small muted">${esc(x.sous)}</span></span></button><div id="ib-${x.code}"></div></div>`).join(""):`<p class="small muted">Rien de découvert ${vue==="ext"?"dehors":"dans la boutique"} pour l'instant.</p>`;
   h+=`<details class="card code-box"><summary>🔓 Saisir un code</summary><div style="margin-top:8px">${padHtml()}</div></details>`;
   return h; }
