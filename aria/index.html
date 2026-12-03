@@ -233,8 +233,19 @@ const VAL=["2","3","4","5","6","7","8","9","10","V","D","R","A"];
 const rangIdx=v=>({"2":0,"3":1,"4":1,"5":1,"6":1,"7":2,"8":2,"9":3,"10":3,"V":4,"D":5,"R":5,"A":6})[v];
 const SORTS=[["Blesser une personne","1d4+1 PV (1d6+2 la nuit ou près d'un champ de bataille). Ne peut pas tuer."],["Convoquer et parler avec un mort","Sur le lieu du décès, pendant une heure. Vous seule l'entendez."],["Demander conseil aux esprits","Les âmes orientent vos choix sans donner la solution."],["Envoyer des cauchemars","Jusqu'à 5 personnes, pendant un mois : −20 % à tous leurs jets."],["Maudire une personne","Pendant 5 jours, elle rate tout jet dont le résultat est pair."],["Réveiller les esprits","Les âmes apparaissent, tous les non-initiés sont figés d'effroi."],["Réveiller un cadavre","Pour une nuit, le mort est lucide… et peut négocier."]];
 
-/* ============ État local ============ */
-const KEY="aria-carnet-v1";
+/* Scénario en cours : ?sc=<id> (sinon le dernier ouvert, sinon Jours de peste). Chaque scénario a ses lieux et ses codes ;
+   chacun est un one-shot à part : son carnet (ckey), ses lieux (lkey), son journal. Ajouter un scénario = une ligne dans SCENARIOS. */
+const SCENARIOS={
+  "jours-de-peste":{nom:"Jours de peste",json:"lieux.json",lkey:"aria-lieux-v1",ckey:"aria-carnet-v1",heros:["reveka","honorin","calisse","basilis"],
+    ic:{cabane:"🛖",aubepluie:"🌧️",pont:"🌉",malbouzon:"🏞️",manoir:"🏚️",cascade:"💧",vieille:"🏛️",archives:"📚",siege:"⛺",delivrance:"✨"}},
+  "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",ckey:"aria-carnet-v1-academie",heros:["reveka","rustem","calisse","basilis"],
+    ic:{aria:"🏰",manoir:"🏚️",ruelle:"🌧️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
+};
+const SC=(()=>{ const q=new URLSearchParams(location.search).get("sc"); let d=null; try{d=localStorage.getItem("aria-sc");}catch(e){}
+  const n=SCENARIOS[q]?q:SCENARIOS[d]?d:"jours-de-peste"; try{localStorage.setItem("aria-sc",n);}catch(e){} return n; })();
+const SCJ=SCENARIOS[SC];
+/* ============ État local (un carnet par scénario) ============ */
+const KEY=SCJ.ckey||"aria-carnet-v1";
 let S; try{S=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){S=null;}
 if(!S) S={hero:null,tab:"fiche",perso:{}};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -535,17 +546,6 @@ document.addEventListener("input",e=>{ const f=e.target.dataset.f; if(!f||!S.her
 document.addEventListener("change",e=>{ if(e.target.id!=="imp") return; const file=e.target.files[0]; if(!file) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.hero||!d.perso) throw 0; S.perso[d.hero]=d.perso; S.hero=d.hero; save(); render(); toast("Carnet restauré"); }catch(err){ toast("Fichier illisible"); } }; r.readAsText(file); });
 
 /* ============ Cartes des lieux (débloquées par code du MJ) ============ */
-/* Scénario en cours : ?sc=<id> (sinon le dernier ouvert, sinon Jours de peste). Chaque scénario a ses lieux et ses codes ;
-   la fiche du héros (aria-carnet-v1) et le journal restent communs. Ajouter un scénario = une ligne dans SCENARIOS. */
-const SCENARIOS={
-  "jours-de-peste":{nom:"Jours de peste",json:"lieux.json",lkey:"aria-lieux-v1",heros:["reveka","honorin","calisse","basilis"],
-    ic:{cabane:"🛖",aubepluie:"🌧️",pont:"🌉",malbouzon:"🏞️",manoir:"🏚️",cascade:"💧",vieille:"🏛️",archives:"📚",siege:"⛺",delivrance:"✨"}},
-  "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",heros:["reveka","rustem","calisse","basilis"],
-    ic:{aria:"🏰",manoir:"🏚️",ruelle:"🌧️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
-};
-const SC=(()=>{ const q=new URLSearchParams(location.search).get("sc"); let d=null; try{d=localStorage.getItem("aria-sc");}catch(e){}
-  const n=SCENARIOS[q]?q:SCENARIOS[d]?d:"jours-de-peste"; try{localStorage.setItem("aria-sc",n);}catch(e){} return n; })();
-const SCJ=SCENARIOS[SC];
 const LKEY=SCJ.lkey;
 let L; try{L=JSON.parse(localStorage.getItem(LKEY)||"null");}catch(e){L=null;}
 if(!L||!L.found) L={found:{},cur:null,v:null};
