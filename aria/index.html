@@ -222,7 +222,7 @@ const HEROS={
   carac:{FOR:10,DEX:13,END:10,INT:14,CHA:13},armes:[["Fronde","1d6"]],
   comp:[75,55,65,65,65,55,65,65,65,45,75,65,65,55,60,55,55,65,65,65],spec:[["Créer une potion",60],["Identifier une substance",40],["Magnétite capricieuse",50]],
   sac:["Fronde","Besace","Fiole|5","Cire à cacheter","Feuille de parchemin|3","Plume d'oie","Pot d'encre","Boîte à ingrédients|5","Traité de météorologie"],rois:522,
-  pitch:"Jeune alchimiste aux poches pleines de fioles, qui a rejoint la compagnie sur la route d'Aria. Il attire le métal… quand ça veut bien marcher."}
+  pitch:"Jeune alchimiste aux poches pleines de fioles, en route pour Aria et ses ingrédients rares. Il attire le métal… quand ça veut bien marcher."}
 };
 const MAGIE={rangs:["2","3-6","7-8","9-10","Valet","Dame-Roi","As"],
  suits:{"♦":{nom:"Carreau",dom:"manipuler la matière existante",fx:["Pousser un caillou","Fermer une porte à distance","Renverser une carriole","Faire s'écrouler un mur","Faire s'écrouler une maison","Soulever un galion englouti","Faire tomber une météorite"]},
@@ -379,11 +379,15 @@ function vPouvoir(){
     ${SORTS.map(([n,d])=>`<div class="card"><h3>${esc(n)}</h3><p class="small" style="margin:4px 0 0">${esc(d)}</p></div>`).join("")}</div>`;
   }
   if(h.pouvoir==="alchimie"){
+    const pots=p.potions||[];
     return `<div class="sec"><h2>Alchimie</h2>
-    <div class="card"><h3>Créer une potion (${p.spec[0][1]} %)</h3><p class="small">Avec vos fioles et vos boîtes à ingrédients, vous préparez un remède ou une mixture. Dites au MJ ce que vous voulez obtenir : c'est lui qui fixe les ingrédients et le temps nécessaires.</p><button class="btn" data-act="roll" data-k="s0">🎲 Créer une potion</button></div>
-    <div class="card"><h3>Identifier une substance (${p.spec[1][1]} %)</h3><p class="small">Une odeur, un dépôt au fond d'un verre, une poudre inconnue : sentez, goûtez du bout de la langue… à vos risques.</p><button class="btn" data-act="roll" data-k="s1">🎲 Identifier</button></div>
-    <div class="card"><h3>Magnétite capricieuse (${p.spec[2][1]} %)</h3><p class="small">Vous attirez les objets métalliques dans un rayon de 10 m. <b class="ko">Échec</b> : l'effet s'inverse et vous subissez −20 % pour manipuler le moindre objet de métal.</p><button class="btn" data-act="roll" data-k="s2">🎲 Magnétite</button></div>
-    <div class="card"><h3>Combat</h3><p class="small">Pas d'armure : restez à distance. Esquiver ${p.comp[8]} %.</p><div class="row"><button class="btn" data-act="dmg" data-d="1d6">Fronde 1d6</button></div><div id="dmgOut" class="dice" style="margin-top:8px"></div></div></div>`;
+    <div class="card"><h3>1. Identifier une substance (${p.spec[1][1]} %)</h3><p class="small">Avant toute potion, connaissez vos ingrédients. Une odeur, un dépôt au fond d'un verre, une plante, une poudre inconnue : sentez, goûtez du bout de la langue… à vos risques.</p><button class="btn" data-act="roll" data-k="s1">🎲 Identifier</button></div>
+    <div class="card"><h3>2. Créer une potion (${p.spec[0][1]} %)</h3><p class="small">Avec vos fioles et vos boîtes à ingrédients, inventez votre mixture : dites au MJ ce que vous voulez obtenir et avec quoi. C'est lui qui fixe les ingrédients, le temps nécessaire et le résultat.</p><button class="btn" data-act="roll" data-k="s0">🎲 Créer une potion</button>
+      <div class="blk"><b class="lab">Jet réussi ? Notez votre création</b>
+        <input type="text" id="potN" placeholder="Nom de la potion" maxlength="60" style="margin:6px 0">
+        <textarea id="potD" placeholder="Ce qu'elle fait (effet, durée, goût, défauts…)" style="min-height:70px"></textarea>
+        <button class="btn p" style="width:100%;margin-top:6px" data-act="potadd">⚗️ Ajouter à mes potions</button></div></div>
+    <div class="card"><h3>Mes potions</h3>${pots.length?pots.map((x,i)=>`<div class="blk"><div class="row" style="justify-content:space-between;align-items:flex-start"><b>${esc(x.n)}</b><button class="btn s" data-act="potdel" data-i="${i}" aria-label="Supprimer">✕</button></div>${x.d?`<p class="small" style="margin:4px 0 0">${esc(x.d)}</p>`:""}</div>`).join(""):'<p class="small muted">Aucune potion pour le moment.</p>'}</div></div>`;
   }
   if(h.pouvoir==="combat"){
     return `<div class="sec"><h2>Au combat</h2>
@@ -407,9 +411,10 @@ async function loadJournal(){
   catch(e){ try{JOURNAL=JSON.parse(localStorage.getItem("aria-journal")||"null");}catch(_){} }
   const el=$("#jr"); if(!el) return;
   if(!JOURNAL){ el.innerHTML='<p class="muted">Journal indisponible hors ligne pour le moment.</p>'; return; }
-  // Partie propre au scénario en cours (campagne.json › scenarios.<id>) : remplace l'« avant », complète le monde
-  const SJ=(JOURNAL.scenarios||{})[SC]||{};
-  const J={...JOURNAL, ...SJ, monde:[...(SJ.monde||[]), ...(JOURNAL.monde||[])]};
+  // Chaque scénario est un one-shot à part (autres joueurs) : s'il a sa partie dans campagne.json › scenarios.<id>,
+  // on n'affiche QUE celle-ci (avant, séances, monde) ; sinon la racine du fichier (Jours de peste)
+  const SJ=(JOURNAL.scenarios||{})[SC];
+  const J=SJ?{seances:[],...SJ}:JOURNAL;
   let h=`<p class="small muted" style="margin:-4px 2px 10px">${esc(J.campagne)} · mis à jour le ${esc(J.maj)}</p>`;
   if(J.avant) h+=`<div class="blk read"><b class="lab">${esc(J.avant.titre)}</b>${J.avant.texte.map(t=>`<p style="margin:6px 0">${esc(t)}</p>`).join("")}</div>`;
   (J.seances||[]).slice().reverse().forEach(s=>{
@@ -485,6 +490,8 @@ document.addEventListener("click",e=>{
     case "reset": if(confirm("Remettre la fiche à zéro ? Vos notes, votre inventaire et les cartes déjà découvertes seront effacés.")){ initPerso(S.hero); lieuxReset(); toast("Fiche remise à zéro"); } break;
     case "pv": p.pv=Math.max(-10,Math.min(H().pv,p.pv+d)); break;
     case "cp": p.comp[+b.dataset.i]=Math.max(0,Math.min(99,p.comp[+b.dataset.i]+d)); break;
+    case "potadd": { const n=$("#potN").value.trim(), d=$("#potD").value.trim(); if(!n){ toast("Donnez un nom à la potion"); return; } (p.potions=p.potions||[]).push({n,d}); save(); render(); toast("Potion ajoutée"); return; }
+    case "potdel": { const x=(p.potions||[])[+b.dataset.i]; if(x&&confirm("Supprimer « "+x.n+" » ?")){ p.potions.splice(+b.dataset.i,1); save(); render(); } return; }
     case "roll": { const k=b.dataset.k; lastRollKey=k; if(k[0]==="s"){const s=p.spec[+k.slice(1)]; if(!s) return; rollSkill(s[0],s[1]);} else rollSkill(COMP[+k][0],p.comp[+k]); return; }
     case "gain": { const g=+b.dataset.g,k=lastRollKey; if(k[0]==="s") p.spec[+k.slice(1)][1]+=g; else p.comp[+k]+=g; closeSheet(); toast("Compétence améliorée de "+g+" %"); break; }
     case "close": closeSheet(); return;
