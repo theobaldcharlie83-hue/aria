@@ -12,11 +12,54 @@
   },
   "seances": [],
   "monde": [
-    ["Aria", "Le plus vaste royaume de la mer de la Morsure. Sa capitale garde l'embouchure du Parcoul."],
-    ["Le Rideau", "Fief du septentrion d'Aria, forteresse sur le Parcoul, rempart contre le Kohest et l'Osmanlie."],
-    ["Le Kohest", "Terres du septentrion où vivraient de terribles sorcières."],
-    ["L'Osmanlie", "Le « sombre pays », tombé dans l'anarchie et séparé du monde par un immense mur."],
-    ["Les dieux", "Le roi des dieux s'est exilé. L'Ennemi, qui veut la fin de toute civilisation, marche parmi les hommes. Ina est la déesse de la guérison et du pardon."],
-    ["La magie", "La noble magie est enseignée dans les académies et réservée à la noblesse. La petite magie (runes, signes, magie de la mort…) est rurale et mal vue."]
-  ]
+    [
+      "Aria",
+      "Le plus vaste royaume de la mer de la Morsure. Sa capitale garde l'embouchure du Parcoul."
+    ],
+    [
+      "Le Rideau",
+      "Fief du septentrion d'Aria, forteresse sur le Parcoul, rempart contre le Kohest et l'Osmanlie."
+    ],
+    [
+      "Le Kohest",
+      "Terres du septentrion où vivraient de terribles sorcières."
+    ],
+    [
+      "L'Osmanlie",
+      "Le « sombre pays », tombé dans l'anarchie et séparé du monde par un immense mur."
+    ],
+    [
+      "Les dieux",
+      "Le roi des dieux s'est exilé. L'Ennemi, qui veut la fin de toute civilisation, marche parmi les hommes. Ina est la déesse de la guérison et du pardon."
+    ],
+    [
+      "La magie",
+      "La noble magie est enseignée dans les académies et réservée à la noblesse. La petite magie (runes, signes, magie de la mort…) est rurale et mal vue."
+    ]
+  ],
+  "scenarios": {
+    "academie": {
+      "campagne": "L'Académie d'Aria",
+      "maj": "3 décembre 2026",
+      "avant": {
+        "titre": "Avant la partie : ce que vous savez",
+        "texte": [
+          "Malbouzon est derrière vous. Depuis, vous avez suivi le Parcoul vers le midi, à bonne distance du Rideau, dont les chevaliers vous cherchent sans doute encore.",
+          "Au bout du fleuve se dresse Aria, la cité royale, la plus grande cité du monde connu. Une foule où l'on peut se perdre, des marchés où vendre ce que l'on a, des quartiers où personne ne pose de questions… et, au levant de la ville, face à la mer, la célèbre académie de magie.",
+          "À un relais de la route, un vieil homme vous a offert une place dans sa carriole, contre un peu de compagnie et vos bras en cas de mauvaise rencontre.",
+          "Pour la prochaine séance : réfléchissez à ce que votre héros vient chercher à Aria, ou à ce qu'il espère y laisser derrière lui."
+        ]
+      },
+      "monde": [
+        [
+          "Aria, la capitale",
+          "La cité royale garde l'embouchure du Parcoul, qui s'y jette dans la mer par trois bras. Le palais royal domine la ville depuis son île ; on dit que sous les pavés s'étend une cité souterraine peuplée de voleurs."
+        ],
+        [
+          "L'académie de magie",
+          "On y forme les mages du royaume : des enfants doués repérés dans les villages par des mages errants, ou des fils et filles de nobles dont les familles paient très cher. Ses secrets sont bien gardés."
+        ]
+      ]
+    }
+  }
 }

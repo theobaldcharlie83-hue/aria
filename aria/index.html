@@ -381,7 +381,9 @@ async function loadJournal(){
   catch(e){ try{JOURNAL=JSON.parse(localStorage.getItem("aria-journal")||"null");}catch(_){} }
   const el=$("#jr"); if(!el) return;
   if(!JOURNAL){ el.innerHTML='<p class="muted">Journal indisponible hors ligne pour le moment.</p>'; return; }
-  const J=JOURNAL;
+  // Partie propre au scénario en cours (campagne.json › scenarios.<id>) : remplace l'« avant », complète le monde
+  const SJ=(JOURNAL.scenarios||{})[SC]||{};
+  const J={...JOURNAL, ...SJ, monde:[...(SJ.monde||[]), ...(JOURNAL.monde||[])]};
   let h=`<p class="small muted" style="margin:-4px 2px 10px">${esc(J.campagne)} · mis à jour le ${esc(J.maj)}</p>`;
   if(J.avant) h+=`<div class="blk read"><b class="lab">${esc(J.avant.titre)}</b>${J.avant.texte.map(t=>`<p style="margin:6px 0">${esc(t)}</p>`).join("")}</div>`;
   (J.seances||[]).slice().reverse().forEach(s=>{
@@ -588,6 +590,7 @@ async function drawCarte(){
   const pts={}; ls.forEach(p=>{const k=p.region.x+","+p.region.y; (pts[k]=pts[k]||[]).push(p.id);});
   over+=Object.entries(pts).map(([k,ids])=>{const [x,y]=k.split(","); return `<g data-act="lieux-pt" data-ids="${ids.join(",")}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="30" fill="#000" fill-opacity="0"/></g>`;}).join("");
   if(cur){ const {x,y}=cur.region; over+=`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#9b2d1f" stroke-width="3"><animate attributeName="r" values="10;24;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="6" fill="#9b2d1f"/><text x="${x}" y="${+y-22}" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#9b2d1f" stroke="#efe2c2" stroke-width="4" paint-order="stroke">Vous êtes ici</text></g>`; }
+  if(LDATA.w&&LDATA.h) el.style.aspectRatio=LDATA.w+"/"+LDATA.h;
   el.innerHTML=LDATA.base.replace(/<\/svg>\s*$/,over+"</svg>");
   el.onclick=e=>{ if(e.target.closest("[data-act]")) return; const svg=el.innerHTML.replace(/<animate[^>]*>/g,""); $("#zoomImg").src=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"})); $("#zoomOv").classList.remove("hidden"); ZOOM=1; setTimeout(()=>zoomSet(2),30); };
 }
@@ -609,9 +612,9 @@ async function lieuOpen(id,neuf){
   <div class="wrap ${neuf?"reveal":""}" style="padding-top:12px">
     ${p.imgs.map((im,i)=>`<img class="ill" id="lim${i}" alt="${esc(im.leg)}"><p class="leg">${esc(im.leg)}</p>`).join("")}
     ${p.texte.map(t=>`<div class="blk read">${esc(t)}</div>`).join("")}
-    <h3 style="margin:16px 2px 8px">Plan du lieu</h3>
+    ${p.plan?`<h3 style="margin:16px 2px 8px">Plan du lieu</h3>
     <img class="plan" src="${lieuPlan(id)}" alt="Plan : ${esc(p.titre)}" data-act="lzoom" data-id="${id}">
-    <p class="small muted" style="margin:6px 2px 14px">Touchez le plan pour l'agrandir.</p>
+    <p class="small muted" style="margin:6px 2px 14px">Touchez le plan pour l'agrandir.</p>`:""}
     <div class="row">${L.cur===id?'<span class="here grow" style="font-size:.9rem;text-align:center">📍 Vous êtes ici</span>':`<button class="btn grow" data-act="lhere" data-id="${id}">📍 Nous sommes ici</button>`}<button class="btn p grow" data-act="lclose">Retour à la carte</button></div>
   </div>`;
   ov.classList.remove("hidden"); ov.scrollTop=0; document.body.style.overflow="hidden";
