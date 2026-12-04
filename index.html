@@ -62,6 +62,10 @@ h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mu
 .lien a{color:var(--mute)}
 .mjtag{display:inline-block;background:#5a1d1d;color:#ffd9d3;font-size:.7rem;letter-spacing:.1em;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
 .mjtag.pj{background:#3a3220;color:#f1e4c6}
+#qrov{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:9;color:#111;text-align:center}
+#qrov.show{display:flex}
+#qrov .q{width:min(88vw,70vh)}#qrov .q svg{width:100%;height:auto;display:block}
+#qrov p{margin:14px 0 0;font-size:1rem}#qrov small{color:#555}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#000c;color:#fff;padding:10px 16px;border-radius:10px;transition:.25s;font-size:.9rem}
 #toast.show{transform:translateX(-50%)}
 </style>
@@ -72,9 +76,11 @@ h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:var(--mu
   <div id="app"></div>
   <p class="lien" id="bas"></p>
 </div>
+<div id="qrov" role="dialog" aria-label="QR code des joueurs"><div class="q" id="qrsvg"></div><p><b>Scannez avec l'appareil photo</b><br><small id="qrurl"></small></p><p><small>Touchez l'écran pour fermer</small></p></div>
 <div id="toast"></div>
 <script>
 const JEUX=[{"id":"aria","nom":"Aria","genre":"Fantasy médiévale","accroche":"Royaume d'Aria · magie, intrigues et vieilles légendes.","couleurs":{"fond":"#1b140c","encre":"#f1e4c6","accent":"#dcaa4a"},"police":"'Cormorant Garamond',Georgia,serif","scenarios":[{"id":"jours-de-peste","nom":"Jours de peste","type":"Prélude 2 · one-shot ~4 h","resume":"Une épidémie, un village qui se meurt et un seigneur qui se fait attendre.","joueurs":"aria/?sc=jours-de-peste","mj":"aria/mj/?sc=jours-de-peste","etatMj":{"cles":["aria-grimoire-mj-v1"],"garder":["precedemment"]},"etatJoueurs":{"cles":["aria-carnet-v1","aria-lieux-v1"]}},{"id":"academie","nom":"L'Académie d'Aria","type":"Livre de base · one-shot ~4 h","resume":"Un vieux mage à l'agonie, une course dans la nuit… et les portes de la plus grande académie de magie du monde.","joueurs":"aria/?sc=academie","mj":"aria/mj/?sc=academie","etatMj":{"cles":["aria-grimoire-mj-v1-academie"]},"etatJoueurs":{"cles":["aria-carnet-v1-academie","aria-lieux-v1-academie"]}}]},{"id":"channel-fear","nom":"Channel Fear","genre":"Horreur contemporaine · found footage","accroche":"Une équipe de télé-réalité paranormale sillonne les États-Unis… et disparaît.","couleurs":{"fond":"#0b0b0c","encre":"#ecebe6","accent":"#e0322b"},"police":"Oswald,'Arial Narrow',sans-serif","scenarios":[{"id":"s01e02","nom":"Samsara, les animaux fantômes","type":"Saison 1 · épisode 2 · ~2 h","resume":"Au Kansas, un couple jure que les fantômes de leurs animaux de compagnie hantent leur maison. Rendez-vous demain, 8 h.","joueurs":"channel-fear/?ep=s01e02","mj":"channel-fear/mj/?ep=s01e02","etatMj":{"cles":["cf-regie-v1-s01e02"]},"etatJoueurs":{"cles":["cf-carnet-v1"]}}]}];
+const QR_JOUEURS=/*@QR@*/null;      // (MJ seulement) QR code de l'accueil des joueurs : {svg,url}
 const MODE="joueur";          // "joueur" (racine du site) ou "mj" (site/mj/)
 const RACINE=MODE==="mj"?"../":"./";      // liens du catalogue relatifs à la racine du site
 const KEY="table-accueil-"+MODE;
@@ -104,6 +110,8 @@ function render(){
     if(ds) h+=`<a class="reprendre" href="${lienDe(dj,ds,MODE)}"><span class="i">▶</span><span><b>Reprendre : ${esc(dj.nom)} — ${esc(ds.nom)}</b><small>${MODE==="mj"?"Espace MJ":"Mon carnet"} · dernière partie ouverte</small></span></a>`;
     // Toujours proposé à côté de « Reprendre » (même si rien n'a encore été saisi)
     if(ds) h+=`<button class="effacer" data-suppr="${dj.id}|${ds.id}">🗑 Supprimer ${MODE==="mj"?"la":"ma"} partie en cours et repartir de zéro</button>`;
+    // (MJ, 4 déc. 2026) QR code des joueurs sur l'accueil : vaut pour tous les scénarios
+    if(MODE==="mj"&&QR_JOUEURS) h+=`<button class="go g" style="margin:0 0 6px" data-qr>📱 QR code pour les joueurs</button>`;
     // Un sous-groupe par jeu, ses scénarios dessous (ajouter un jeu ou un scénario : accueil/jeux.mjs)
     h+=`<h2>Mes scénarios</h2>`+JEUX.map(x=>`<section class="grp" style="${theme(x)}" aria-label="${esc(x.nom)}">
       <div class="gh"><span class="nb">${x.scenarios.length} scénario${x.scenarios.length>1?"s":""}</span><div class="genre">${esc(x.genre)}</div><div class="nom" style="font-family:${x.police}">${esc(x.nom)}</div><p class="acc">${esc(x.accroche)}</p></div>
@@ -128,6 +136,8 @@ function render(){
   $("#bas").innerHTML=MODE==="mj"?`<button class="go g" style="color:var(--c-ink);margin:0 0 10px" data-copie="../">📲 Copier le lien d'installation du Grimoire PJ</button><br><a href="../">Accueil des joueurs</a>`:"";
 }
 document.addEventListener("click",e=>{
+  if(e.target.closest("#qrov")){ $("#qrov").classList.remove("show"); return; }
+  if(e.target.closest("[data-qr]")){ $("#qrsvg").innerHTML=QR_JOUEURS.svg; $("#qrurl").textContent=QR_JOUEURS.url; $("#qrov").classList.add("show"); return; }
   const b=e.target.closest("[data-jeu],[data-sc],[data-go],[data-copie],[data-memo],[data-suppr]"); if(!b) return;
   if(b.dataset.suppr){ const [ij,is]=b.dataset.suppr.split("|"), j=jeu(ij), s=scen(j,is); if(!s) return;
     const quoi=MODE==="mj"?"Progression, notes, équipe et chronos de l'espace MJ":"Personnage, notes, cartes et indices de ton carnet";

@@ -674,16 +674,26 @@ function pieceOpen(id,neuf){
   ov.classList.remove("hidden"); ov.scrollTop=0; document.body.style.overflow="hidden";
   p.blocs.forEach((b,i)=>{ if(b.f) lieuImg(id,b.f).then(u=>{const e=$("#pim"+i); if(e) e.src=u;}).catch(()=>{const e=$("#pim"+i); if(e) e.replaceWith(Object.assign(document.createElement("p"),{className:"small muted",textContent:"Image indisponible hors ligne : la transcription reste lisible."}));}); });
 }
+// Carte de la région avec les lieux découverts et un point rouge qui pulse sur « mark » (un lieu)
+function vousIci(r,txt){ const {x,y}=r; return `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#9b2d1f" stroke-width="3"><animate attributeName="r" values="10;24;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="6" fill="#9b2d1f"/><text x="${x}" y="${+y-22}" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#9b2d1f" stroke="#efe2c2" stroke-width="4" paint-order="stroke">${esc(txt)}</text></g>`; }
+function regionSvg(mark,txt,cliquable,crop){
+  const ls=lieuxTries(); let over=ls.map(p=>p.region.layer||"").join("");
+  if(cliquable){ const pts={}; ls.forEach(p=>{const k=p.region.x+","+p.region.y; (pts[k]=pts[k]||[]).push(p.id);});
+    over+=Object.entries(pts).map(([k,ids])=>{const [x,y]=k.split(","); return `<g data-act="lieux-pt" data-ids="${ids.join(",")}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="30" fill="#000" fill-opacity="0"/></g>`;}).join(""); }
+  if(mark&&mark.region) over+=vousIci(mark.region,txt);
+  let svg=LDATA.base.replace(/<\/svg>\s*$/,over+"</svg>");
+  if(crop&&mark&&mark.region&&LDATA.w&&LDATA.h){ // recadrage autour du lieu (fiche d'un lieu), même proportion que la carte
+    const w=Math.round(LDATA.w*.45), h=Math.round(LDATA.h*.45);
+    const x=Math.max(0,Math.min(LDATA.w-w,mark.region.x-w/2)), y=Math.max(0,Math.min(LDATA.h-h,mark.region.y-h/2));
+    svg=svg.replace(/viewBox="[^"]*"/,`viewBox="${Math.round(x)} ${Math.round(y)} ${w} ${h}"`);
+  }
+  return svg;
+}
 async function drawCarte(){
   const el=$("#regionMap"); if(!el) return;
   try{ await lieuxData(); }catch(e){ el.style.aspectRatio="auto"; el.innerHTML='<p class="muted small" style="padding:14px;line-height:1.4">Carte indisponible : ouvrez le carnet une fois avec du réseau.</p>'; return; }
-  const ls=lieuxTries(), cur=L.found[L.cur]?L.found[L.cur].p:null;
-  let over=ls.map(p=>p.region.layer||"").join("");
-  const pts={}; ls.forEach(p=>{const k=p.region.x+","+p.region.y; (pts[k]=pts[k]||[]).push(p.id);});
-  over+=Object.entries(pts).map(([k,ids])=>{const [x,y]=k.split(","); return `<g data-act="lieux-pt" data-ids="${ids.join(",")}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="30" fill="#000" fill-opacity="0"/></g>`;}).join("");
-  if(cur){ const {x,y}=cur.region; over+=`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#9b2d1f" stroke-width="3"><animate attributeName="r" values="10;24;10" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="6" fill="#9b2d1f"/><text x="${x}" y="${+y-22}" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#9b2d1f" stroke="#efe2c2" stroke-width="4" paint-order="stroke">Vous êtes ici</text></g>`; }
   if(LDATA.w&&LDATA.h) el.style.aspectRatio=LDATA.w+"/"+LDATA.h;
-  el.innerHTML=LDATA.base.replace(/<\/svg>\s*$/,over+"</svg>");
+  el.innerHTML=regionSvg(L.found[L.cur]?L.found[L.cur].p:null,"Vous êtes ici",true);
   el.onclick=e=>{ if(e.target.closest("[data-act]")) return; const svg=el.innerHTML.replace(/<animate[^>]*>/g,""); $("#zoomImg").src=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"})); $("#zoomOv").classList.remove("hidden"); ZOOM=1; setTimeout(()=>zoomSet(2),30); };
 }
 async function lieuUnlock(){
@@ -704,6 +714,7 @@ async function lieuOpen(id,neuf){
   <div class="wrap ${neuf?"reveal":""}" style="padding-top:12px">
     ${p.imgs.map((im,i)=>`<img class="ill" id="lim${i}" alt="${esc(im.leg)}"><p class="leg">${esc(im.leg)}</p>`).join("")}
     ${p.texte.map(t=>`<div class="blk read">${esc(t)}</div>`).join("")}
+    ${LDATA&&p.region?`<h3 style="margin:16px 2px 8px">Sur la carte</h3><div class="mapwrap" data-act="lmapzoom" style="aspect-ratio:${LDATA.w&&LDATA.h?LDATA.w+"/"+LDATA.h:"10/7"}">${regionSvg(p,L.cur===id?"Vous êtes ici":(p.region.label||p.titre),false,true)}</div>`:""}
     ${p.plan?`<h3 style="margin:16px 2px 8px">Plan du lieu</h3>
     <img class="plan" src="${lieuPlan(id)}" alt="Plan : ${esc(p.titre)}" data-act="lzoom" data-id="${id}">
     <p class="small muted" style="margin:6px 2px 14px">Touchez le plan pour l'agrandir.</p>`:""}
@@ -732,6 +743,7 @@ document.addEventListener("click",e=>{
       openSheet(`<h3 style="margin:0 0 10px">Lieux découverts ici</h3>${ids.map(id=>L.found[id].p).sort((x,y)=>x.ordre-y.ordre).map(p=>`<button class="lieu-it" data-act="lieu" data-id="${p.id}"><span class="ic">${lieuIcon(p.id)}</span><span class="grow"><b>${esc(p.titre)}</b><small>${esc(p.sous||"")}</small></span></button>`).join("")}<button class="btn" style="width:100%" data-act="close">Fermer</button>`); break; }
     case "lclose": lieuClose(); break;
     case "lhere": L.cur=b.dataset.id; lsave(); lieuOpen(b.dataset.id); render(); toast("Position mise à jour"); break;
+    case "lmapzoom": { const svg=b.innerHTML.replace(/<animate[^>]*>/g,""); $("#zoomImg").src=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml"})); $("#zoomOv").classList.remove("hidden"); ZOOM=1; setTimeout(()=>zoomSet(2),30); break; }
     case "lzoom": { const ov=$("#zoomOv"); $("#zoomImg").src=b.src; ov.classList.remove("hidden"); ZOOM=1; setTimeout(()=>zoomSet(1.6),30); break; }
     case "zin": zoomSet(ZOOM*1.5,true); break;
     case "zout": zoomSet(ZOOM/1.5,true); break;
