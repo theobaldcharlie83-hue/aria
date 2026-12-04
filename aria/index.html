@@ -222,7 +222,32 @@ const HEROS={
   carac:{FOR:10,DEX:13,END:10,INT:14,CHA:13},armes:[["Fronde","1d6"]],
   comp:[75,55,65,65,65,55,65,65,65,45,75,65,65,55,60,55,55,65,65,65],spec:[["Créer une potion",60],["Identifier une substance",40],["Magnétite capricieuse",50]],
   sac:["Fronde","Besace","Fiole|5","Cire à cacheter","Feuille de parchemin|3","Plume d'oie","Pot d'encre","Boîte à ingrédients|5","Traité de météorologie"],rois:522,
-  pitch:"Jeune alchimiste aux poches pleines de fioles, en route pour Aria et ses ingrédients rares. Il attire le métal… quand ça veut bien marcher."}
+  pitch:"Jeune alchimiste aux poches pleines de fioles, en route pour Aria et ses ingrédients rares. Il attire le métal… quand ça veut bien marcher."},
+ /* L'Académie d'Aria : quatre apprentis de première année (refonte du 4 déc. 2026). Fiches équilibrées : 60 points de
+    caractéristiques et 1245 points de compétences chacun. atout = compétence spéciale sans score (texte dans l'onglet Pouvoir). */
+ colin:{nom:"Colin Pavebrune",classe:"Voleur des rues, dit « Goujon »",emb:"🐟",age:15,pv:11,prot:0,pouvoir:"ruses",
+  carac:{FOR:10,DEX:14,END:11,INT:14,CHA:11},armes:[["Dague","1d4"],["Hachette","1d6"]],
+  comp:[70,60,70,60,60,70,70,40,75,50,45,70,70,60,60,75,70,50,45,75],spec:[],
+  atout:["Oreilles opportunes","Une fois par jour, demandez au MJ ce qui se dit sur un sujet précis : il vous donne les rumeurs qui courent (sauf les vrais secrets) et vous dit lesquelles sont fondées."],
+  sac:["Dague","Hachette","Outils de crochetage","Passe-partout","Déguisement","Jeu de cartes truqué","Timbale (bonneteau)|3","Sifflet","Trousse de maquillage"],rois:427,
+  pitch:"Gamin des rues de la guilde des poissonniers. Le vieux mage qu'il a voulu détrousser lui a attrapé le poignet… et lui a offert l'académie."},
+ morozny:{nom:"Morozny Lev",classe:"Alchimiste venu de Kniga",emb:"⚗️",age:17,pv:10,prot:0,pouvoir:"alchimie",
+  carac:{FOR:10,DEX:13,END:10,INT:14,CHA:13},armes:[["Fronde","1d6"]],
+  comp:[75,55,65,65,65,55,65,65,65,45,75,65,65,55,60,55,55,65,65,65],spec:[["Créer une potion",60],["Identifier une substance",40],["Magnétite capricieuse",50]],
+  sac:["Fronde","Besace","Fiole|5","Cire à cacheter","Feuille de parchemin|3","Plume d'oie","Pot d'encre","Boîte à ingrédients|5","Traité de météorologie"],rois:522,
+  pitch:"Fils de Kniga, où l'on fabrique des lanternes qui marchent seules. Il se voulait alchimiste ; un test a réveillé en lui un pouvoir caché. Aria lui semble si… en retard."},
+ ambroise:{nom:"Ambroise de Castelmoure",classe:"Noble d'Aria",emb:"👑",age:17,pv:11,prot:0,pouvoir:"noble",
+  carac:{FOR:10,DEX:10,END:11,INT:13,CHA:16},armes:[["Canne-épée","1d6"],["Poignard","1d3+2"]],
+  comp:[55,60,55,60,70,60,60,75,60,70,75,75,70,70,70,65,40,60,50,45],spec:[],
+  atout:["Mécènes peu regardants","Vous savez trouver des financements incongrus mais sûrs. Jusqu'à dix fois dans votre vie d'aventurier, vous pouvez lever des fonds ainsi, chaque fois jusqu'au prix d'un petit navire de commerce. Le MJ dit qui paie… et ce qu'il attend en retour."],
+  sac:["Canne-épée","Poignard","Lettres de recommandation","Miroir","Carte d'Aria","Fiole d'hydromel","Coffret","Porte-bonheur","Ustensiles de toilette"],rois:911,
+  pitch:"Cadet d'une grande famille d'Aria. Ses parents ont payé très cher sa place à l'académie, où l'attend son frère aîné. Personne ne lui a jamais trouvé la moindre étincelle de magie."},
+ maelys:{nom:"Maëlys Corvane",classe:"Apprentie miséricordieuse",emb:"🕯️",age:16,pv:12,prot:1,pouvoir:"cartes",
+  carac:{FOR:10,DEX:12,END:12,INT:14,CHA:12},armes:[["Dague","1d4"]],
+  comp:[55,65,60,65,70,65,70,55,65,55,65,55,70,55,70,70,50,65,70,50],spec:[["Modélisation",60],["Voler la magie",10],["Affinité magique",50]],
+  genial:"Il y a un mystère en moi : je suis très puissante.",probleme:"Le secret que je recèle peut mettre en danger certains nobles.",
+  sac:["Dague","Plastron de cuir souple (protection 1)","Boussole","Carte du monde","Jeu de cartes (25 + joker)","Sac de couchage épais","Ustensiles de toilette"],rois:450,
+  pitch:"Depuis toute petite, elle veut devenir miséricordieuse : de ceux qui traquent les mages que la folie de la magie va emporter. Quelque chose de très puissant dort en elle."}
 };
 const MAGIE={rangs:["2","3-6","7-8","9-10","Valet","Dame-Roi","As"],
  suits:{"♦":{nom:"Carreau",dom:"manipuler la matière existante",fx:["Pousser un caillou","Fermer une porte à distance","Renverser une carriole","Faire s'écrouler un mur","Faire s'écrouler une maison","Soulever un galion englouti","Faire tomber une météorite"]},
@@ -238,7 +263,7 @@ const SORTS=[["Blesser une personne","1d4+1 PV (1d6+2 la nuit ou près d'un cham
 const SCENARIOS={
   "jours-de-peste":{nom:"Jours de peste",json:"lieux.json",lkey:"aria-lieux-v1",ckey:"aria-carnet-v1",heros:["reveka","honorin","calisse","basilis"],
     ic:{cabane:"🛖",aubepluie:"🌧️",pont:"🌉",malbouzon:"🏞️",manoir:"🏚️",cascade:"💧",vieille:"🏛️",archives:"📚",siege:"⛺",delivrance:"✨"}},
-  "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",ckey:"aria-carnet-v1-academie",heros:["reveka","rustem","calisse","basilis"],
+  "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",ckey:"aria-carnet-v1-academie",heros:["colin","morozny","ambroise","maelys"],
     ic:{aria:"🏰",manoir:"🏚️",ruelle:"🌧️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
 };
 const SC=(()=>{ const q=new URLSearchParams(location.search).get("sc"); let d=null; try{d=localStorage.getItem("aria-sc");}catch(e){}
@@ -253,7 +278,7 @@ function P(){ return S.perso[S.hero]; }
 function H(){ return HEROS[S.hero]; }
 function initPerso(id){
   const h=HEROS[id];
-  S.perso[id]={nom:h.nom,age:h.age,desc:"",genial:"",probleme:"",pv:h.pv,blessures:"",
+  S.perso[id]={nom:h.nom,age:h.age,desc:"",genial:h.genial||"",probleme:h.probleme||"",pv:h.pv,blessures:"",
     comp:h.comp.slice(),spec:h.spec.map(x=>x.slice()),
     sac:h.sac.map(s=>{const [n,q]=s.split("|");return {n,q:+(q||1)};}),
     bourse:{c:0,o:0,s:0,r:h.rois},notes:"",
@@ -286,7 +311,7 @@ function render(){
   const h=H(),p=P();
   { const e=$("#emb"); e.textContent=h.emb; e.classList.add("ph"); e.style.backgroundImage="url('"+PORTRAIT(S.hero)+"')"; } $("#whoName").textContent=p.nom; $("#whoClass").textContent=h.classe;
   $("#hpTop").innerHTML=`${p.pv}<span class="muted" style="font-size:.9rem">/${h.pv}</span>`;
-  const pw={mort:["💀","Magie"],cartes:["🃏","Magie"],combat:["⚔️","Combat"],ruses:["🗝️","Ruses"],alchimie:["⚗️","Alchimie"]}[h.pouvoir];
+  const pw={mort:["💀","Magie"],cartes:["🃏","Magie"],combat:["⚔️","Combat"],ruses:["🗝️","Ruses"],alchimie:["⚗️","Alchimie"],noble:["👑","Rang"]}[h.pouvoir];
   $("#powIcon").textContent=pw[0]; $("#powLab").textContent=pw[1];
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===S.tab));
   m.innerHTML=({fiche:vFiche,sac:vSac,pouvoir:vPouvoir,carte:vCarte,achat:vAchat,journal:vJournal,regles:vRegles})[S.tab]();
@@ -354,6 +379,12 @@ function vSac(){
 
 function vPouvoir(){
   const h=H(),p=P();
+  const atout=h.atout?`<div class="card"><h3>${esc(h.atout[0])}</h3><p class="small" style="margin:4px 0 0">${esc(h.atout[1])}</p></div>`:"";
+  if(h.pouvoir==="noble"){
+    return `<div class="sec"><h2>Rang & fortune</h2>${atout}
+    <div class="card"><h3>Le poids d'un nom</h3><p class="small"><b>Mentir, convaincre</b> (${p.comp[11]} %) et <b>Intimider</b> (${p.comp[9]} %) : on écoute un Castelmoure… ou on le déteste pour ça.<br><b>Droit</b> (${p.comp[7]} %) : règlements, titres, privilèges, qui doit quoi à qui.<br><b>Psychologie</b> (${p.comp[14]} %) : lire un courtisan, un domestique, un rival.</p></div>
+    <div class="card"><h3>Combat</h3><p class="small">On apprend l'escrime tôt chez les nobles, à défaut de bien l'apprendre. Esquiver ${p.comp[8]} %. Pas d'armure.</p><div class="row">${h.armes.map(a=>`<button class="btn" data-act="dmg" data-d="${a[1]}">${esc(a[0])} ${a[1]}</button>`).join("")}</div><div id="dmgOut" class="dice" style="margin-top:8px"></div></div></div>`;
+  }
   if(h.pouvoir==="cartes"){
     const su=MAGIE.suits[p.sel.suit],ri=rangIdx(p.sel.val);
     return `<div class="sec"><h2>Noble magie d'Aria</h2>
@@ -369,6 +400,7 @@ function vPouvoir(){
       <div class="blk read"><b class="lab">${su.nom} : ${su.dom}</b>Puissance d'un ${p.sel.val} : <i>« ${esc(su.fx[ri])} »</i>, ou un effet de même ampleur.</div>
       <p class="small muted">Décrivez au MJ l'effet que vous voulez. Sans modélisation, c'est lui qui décrit le résultat… parfois surprenant. Réussir un jet de Modélisation (${p.spec[0]?p.spec[0][1]:60} %) vous permet de donner à l'effet la forme exacte que vous voulez, voire de le renforcer.</p>
       <div class="row"><button class="btn p" data-act="play">J'ai joué cette carte</button><button class="btn" data-act="roll" data-k="s0">🎲 Modélisation</button></div>
+      ${p.spec[2]&&p.spec[2][0]==="Affinité magique"?`<div class="blk"><b class="lab">Affinité magique (${p.spec[2][1]} %)</b>Après un échec lié à la magie, vous pouvez tenter ce jet : son résultat remplace l'échec.<div class="row" style="margin-top:6px"><button class="btn s" data-act="roll" data-k="s2">🎲 Affinité magique</button><button class="btn s" data-act="roll" data-k="s1">🎲 Voler la magie (${p.spec[1][1]} %)</button></div></div>`:""}
       ${p.jouees.length?`<div class="hr"></div><p class="small" style="margin:0 0 4px">Déjà jouées <span class="muted">(touchez une carte pour la corriger ou la retirer)</span> :</p>
       <div>${p.jouees.map((c,i)=>`<button class="pill jcard ${c==="JOKER"?"":(/[♦♥]/.test(c)?"redc":"")}" data-act="jedit" data-i="${i}">${c==="JOKER"?"🃏 Joker":esc(c)}</button>`).join("")}</div>
       <button class="btn s" style="margin-top:8px;width:100%" data-act="undo">↶ Annuler la dernière carte (${esc(p.jouees[p.jouees.length-1]==="JOKER"?"Joker":p.jouees[p.jouees.length-1])})</button>`:""}
@@ -407,9 +439,9 @@ function vPouvoir(){
     <div class="card"><h3>Coup critique</h3><p class="small">01-05 en attaque : les dégâts sont lancés une deuxième fois, et ce second jet ignore l'armure. Décrivez votre exploit !</p></div>
     <div class="card"><h3>Dégâts</h3><div class="row">${H().armes.filter(a=>/d/.test(a[1])).map(a=>`<button class="btn" data-act="dmg" data-d="${a[1]}">${esc(a[0])} ${a[1]}</button>`).join("")}</div><div id="dmgOut" class="dice" style="margin-top:8px"></div></div></div>`;
   }
-  return `<div class="sec"><h2>Ruses & talents</h2>
+  return `<div class="sec"><h2>Ruses & talents</h2>${atout}
     <div class="card"><h3>Le voleur au travail</h3><p class="small"><b>Voler</b> (${P().comp[19]} %) : la victime a droit à un jet de Perception pour vous surprendre.<br><b>Discrétion</b> (${P().comp[6]} %) : avec un déguisement, vous pouvez prendre l'apparence de quelqu'un précis, à −20 %.<br><b>Serrures et pièges</b> (${P().comp[16]} %) : crocheter, verrouiller, poser ou désamorcer un piège mécanique.</p></div>
-    <div class="card"><h3>Le barde en scène</h3><p class="small"><b>Mentir, convaincre</b> (${P().comp[11]} %) : votre cible résiste avec sa Psychologie. Le jet le plus bas qui réussit l'emporte.<br>Pour une diversion, un tour de bonneteau ou une chanson, le MJ peut demander un jet de Charisme ×3 (${H().carac.CHA*3} %).</p></div>
+    <div class="card"><h3>${S.hero==="basilis"?"Le barde en scène":"Baratin et diversions"}</h3><p class="small"><b>Mentir, convaincre</b> (${P().comp[11]} %) : votre cible résiste avec sa Psychologie. Le jet le plus bas qui réussit l'emporte.<br>Pour une diversion, un tour de bonneteau ou une chanson, le MJ peut demander un jet de Charisme ×3 (${H().carac.CHA*3} %).</p></div>
     <div class="card"><h3>Combat</h3><p class="small">Dague 1d4, hachette 1d6. Esquiver ${P().comp[8]} %. Pas d'armure : restez mobile !</p><div class="row"><button class="btn" data-act="dmg" data-d="1d4">Dague 1d4</button><button class="btn" data-act="dmg" data-d="1d6">Hachette 1d6</button></div><div id="dmgOut" class="dice" style="margin-top:8px"></div></div></div>`;
 }
 

@@ -40,14 +40,14 @@
   "scenarios": {
     "academie": {
       "campagne": "L'Académie d'Aria",
-      "maj": "3 décembre 2026",
+      "maj": "4 décembre 2026",
       "avant": {
         "titre": "Avant la partie : ce que vous savez",
         "texte": [
-          "Voilà quelques semaines que vous voyagez ensemble vers le midi, le long du Parcoul. Les raisons qui vous ont réunis vous appartiennent ; la route, elle, est longue et pas toujours sûre.",
-          "Au bout du fleuve se dresse Aria, la cité royale, la plus grande cité du monde connu. Une foule où l'on peut se perdre, des marchés où vendre ce que l'on a, des quartiers où personne ne pose de questions… et, au levant de la ville, face à la mer, la célèbre académie de magie.",
-          "À un relais de la route, un vieil homme vous a offert une place dans sa carriole, contre un peu de compagnie et vos bras en cas de mauvaise rencontre.",
-          "Pour la prochaine séance : réfléchissez à ce que votre héros vient chercher à Aria, ou à ce qu'il espère y laisser derrière lui."
+          "Vous avez entre quinze et dix-sept ans, et demain, vous entrez en première année à l'académie de magie d'Aria, la plus grande du monde connu.",
+          "Certains d'entre vous ont été repérés par un mage errant, qui a senti en eux un pouvoir qui méritait d'être travaillé. D'autres doivent leur place à leur famille, qui a payé très cher. Personne ne demande lequel est lequel… pour l'instant.",
+          "Votre mage référent s'appelle Adéliphus : un vieux mage errant de l'académie, qui doit vous y conduire lui-même. Rendez-vous ce soir, au coucher du soleil, devant son manoir, au bord de la rivière. Vos malles sont prêtes.",
+          "Pour la séance : réfléchissez à ce que votre héros espère trouver à l'académie, et à ce qu'il redoute d'y laisser."
         ]
       },
       "monde": [
