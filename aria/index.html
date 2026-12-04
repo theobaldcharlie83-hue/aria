@@ -266,7 +266,7 @@ const SCENARIOS={
   "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",ckey:"aria-carnet-v1-academie",heros:["colin","morozny","ambroise","maelys"],
     vouivre:true,      // (MJ) 2 cartes chacun, tirées en vrai autour de la table : la table des puissances en tête de l'onglet Pouvoir
     carteApresCode:true, // (MJ) onglet Enquête vide jusqu'au premier code (celui d'Aria)
-    ic:{aria:"🏰",manoir:"🏚️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
+    ic:{aria:"🏰",manoir:"🏚️",academie:"🎓",arbalete:"⛲",sanctuaire:"🕯️"}}
 };
 const SC=(()=>{ const q=new URLSearchParams(location.search).get("sc"); let d=null; try{d=localStorage.getItem("aria-sc");}catch(e){}
   const n=SCENARIOS[q]?q:SCENARIOS[d]?d:"jours-de-peste"; try{localStorage.setItem("aria-sc",n);}catch(e){} return n; })();
