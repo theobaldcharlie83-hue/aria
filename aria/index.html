@@ -230,12 +230,12 @@ const HEROS={
   comp:[70,60,70,60,60,70,70,40,75,50,45,70,70,60,60,75,70,50,45,75],spec:[],
   atout:["Oreilles opportunes","Une fois par jour, demandez au MJ ce qui se dit sur un sujet précis : il vous donne les rumeurs qui courent (sauf les vrais secrets) et vous dit lesquelles sont fondées."],
   sac:["Dague","Hachette","Outils de crochetage","Passe-partout","Déguisement","Jeu de cartes truqué","Timbale (bonneteau)|3","Sifflet","Trousse de maquillage"],rois:427,
-  pitch:"Gamin des rues de la guilde des poissonniers. Le vieux mage qu'il a voulu détrousser lui a attrapé le poignet… et lui a offert l'académie."},
+  pitch:"Gamin des rues de la guilde des poissonniers, où tout le monde l'appelle le Goujon. Le vieux mage qu'il a voulu détrousser lui a attrapé le poignet… et lui a offert l'académie."},
  morozny:{nom:"Morozny Lev",classe:"Alchimiste venu de Kniga",emb:"⚗️",age:17,pv:10,prot:0,pouvoir:"alchimie",
   carac:{FOR:10,DEX:13,END:10,INT:14,CHA:13},armes:[["Fronde","1d6"]],
   comp:[75,55,65,65,65,55,65,65,65,45,75,65,65,55,60,55,55,65,65,65],spec:[["Créer une potion",60],["Identifier une substance",40],["Magnétite capricieuse",50]],
   sac:["Fronde","Besace","Fiole|5","Cire à cacheter","Feuille de parchemin|3","Plume d'oie","Pot d'encre","Boîte à ingrédients|5","Traité de météorologie"],rois:522,
-  pitch:"Fils de Kniga, où l'on fabrique des lanternes qui marchent seules. Il se voulait alchimiste ; un test a réveillé en lui un pouvoir caché. Aria lui semble si… en retard."},
+  pitch:"Fils de Kniga, un pays où l'on fabrique des automates. Il se voulait alchimiste ; un test a réveillé en lui un pouvoir caché. Aria lui semble si… en retard."},
  ambroise:{nom:"Ambroise de Castelmoure",classe:"Noble d'Aria",emb:"👑",age:17,pv:11,prot:0,pouvoir:"noble",
   carac:{FOR:10,DEX:10,END:11,INT:13,CHA:16},armes:[["Canne-épée","1d6"],["Poignard","1d3+2"]],
   comp:[55,60,55,60,70,60,60,75,60,70,75,75,70,70,70,65,40,60,50,45],spec:[],
@@ -244,10 +244,10 @@ const HEROS={
   pitch:"Cadet d'une grande famille d'Aria. Ses parents ont payé très cher sa place à l'académie, où l'attend son frère aîné. Personne ne lui a jamais trouvé la moindre étincelle de magie."},
  maelys:{nom:"Maëlys Corvane",classe:"Apprentie miséricordieuse",emb:"🕯️",age:16,pv:12,prot:1,pouvoir:"cartes",
   carac:{FOR:10,DEX:12,END:12,INT:14,CHA:12},armes:[["Dague","1d4"]],
-  comp:[55,65,60,65,70,65,70,55,65,55,65,55,70,55,70,70,50,65,70,50],spec:[["Modélisation",60],["Voler la magie",10],["Affinité magique",50]],
+  comp:[55,65,60,65,70,65,70,55,65,55,65,55,70,55,70,70,50,65,70,50],spec:[["Modélisation",60],["Voler la magie",10],["Langue des montagnes",30]],
   genial:"Il y a un mystère en moi : je suis très puissante.",probleme:"Le secret que je recèle peut mettre en danger certains nobles.",
-  sac:["Dague","Plastron de cuir souple (protection 1)","Boussole","Carte du monde","Jeu de cartes (25 + joker)","Sac de couchage épais","Ustensiles de toilette"],rois:450,
-  pitch:"Depuis toute petite, elle veut devenir miséricordieuse : de ceux qui traquent les mages que la folie de la magie va emporter. Quelque chose de très puissant dort en elle."}
+  sac:["Dague","Plastron de cuir souple (protection 1)","Boussole","Carte du monde","Sac de couchage épais","Ustensiles de toilette"],rois:450,
+  pitch:"Fille d'artisans du bois, elle rêve depuis toute petite de devenir miséricordieuse : de ceux qui traquent les mages que la folie de la magie va emporter, et les sorcières du Kohest, ennemies jurées de l'académie, qu'elle hait de toute son âme. Elle a même appris quelques mots de leur langue. Quelque chose de très puissant dort en elle."}
 };
 const MAGIE={rangs:["2","3-6","7-8","9-10","Valet","Dame-Roi","As"],
  suits:{"♦":{nom:"Carreau",dom:"manipuler la matière existante",fx:["Pousser un caillou","Fermer une porte à distance","Renverser une carriole","Faire s'écrouler un mur","Faire s'écrouler une maison","Soulever un galion englouti","Faire tomber une météorite"]},
@@ -264,6 +264,8 @@ const SCENARIOS={
   "jours-de-peste":{nom:"Jours de peste",json:"lieux.json",lkey:"aria-lieux-v1",ckey:"aria-carnet-v1",heros:["reveka","honorin","calisse","basilis"],
     ic:{cabane:"🛖",aubepluie:"🌧️",pont:"🌉",malbouzon:"🏞️",manoir:"🏚️",cascade:"💧",vieille:"🏛️",archives:"📚",siege:"⛺",delivrance:"✨"}},
   "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",ckey:"aria-carnet-v1-academie",heros:["colin","morozny","ambroise","maelys"],
+    vouivre:true,      // (MJ) 2 cartes chacun, tirées en vrai autour de la table : la table des puissances en tête de l'onglet Pouvoir
+    carteApresCode:true, // (MJ) onglet Enquête vide jusqu'au premier code (celui d'Aria)
     ic:{aria:"🏰",manoir:"🏚️",ruelle:"🌧️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
 };
 const SC=(()=>{ const q=new URLSearchParams(location.search).get("sc"); let d=null; try{d=localStorage.getItem("aria-sc");}catch(e){}
@@ -309,6 +311,7 @@ function render(){
   if(!S.hero){ $("#top").classList.add("hidden"); $("#tabs").classList.add("hidden"); m.innerHTML=vPick(); return; }
   $("#top").classList.remove("hidden"); $("#tabs").classList.remove("hidden");
   const h=H(),p=P();
+  if(S.hero==="maelys"&&p.spec.some(x=>x[0]==="Affinité magique")){ p.spec=h.spec.map(x=>x.slice()); p.sac=p.sac.filter(x=>!/^Jeu de cartes/.test(x.n)); save(); }
   { const e=$("#emb"); e.textContent=h.emb; e.classList.add("ph"); e.style.backgroundImage="url('"+PORTRAIT(S.hero)+"')"; } $("#whoName").textContent=p.nom; $("#whoClass").textContent=h.classe;
   $("#hpTop").innerHTML=`${p.pv}<span class="muted" style="font-size:.9rem">/${h.pv}</span>`;
   const pw={mort:["💀","Magie"],cartes:["🃏","Magie"],combat:["⚔️","Combat"],ruses:["🗝️","Ruses"],alchimie:["⚗️","Alchimie"],noble:["👑","Rang"]}[h.pouvoir];
@@ -377,8 +380,30 @@ function vSac(){
   <h2 style="margin:16px 2px 10px">Notes</h2><div class="card"><textarea data-f="notes" style="min-height:140px" placeholder="Noms, indices, promesses faites, dettes…">${esc(p.notes)}</textarea></div></div>`;
 }
 
+// (MJ, 4 déc. 2026) Académie : chaque héros reçoit 2 cartes de la vouivre, tirées en vrai autour de la table.
+// La table des puissances s'affiche en tête de l'onglet Pouvoir, pour tous, bien lisible (une carte par couleur).
+function vTablePuissances(){
+  return `<div class="card"><h3>🐉 Vos cartes de magie</h3>
+    <p class="small" style="margin:4px 0 8px">La <b>couleur</b> de la carte donne le domaine, sa <b>valeur</b> la puissance. Décrivez au MJ l'effet voulu, de cette ampleur. Une carte jouée est perdue à jamais.</p>
+    ${Object.entries(MAGIE.suits).map(([k,su])=>`<div class="blk" style="margin:8px 0 0"><b class="lab ${k==="♦"||k==="♥"?"redc":""}" style="font-size:1rem">${k} ${su.nom} : ${esc(su.dom)}</b>
+      <table style="width:100%;border-collapse:collapse;font-size:.92rem">${MAGIE.rangs.map((r,i)=>`<tr style="border-top:1px solid var(--line)"><td style="padding:4px 8px 4px 0;white-space:nowrap;width:5.5em"><b>${r}</b></td><td style="padding:4px 0">${esc(su.fx[i])}</td></tr>`).join("")}</table></div>`).join("")}
+    <div class="blk" style="margin:8px 0 0"><b class="lab">🃏 Joker</b>Tout est possible.</div>
+  </div>`;
+}
 function vPouvoir(){
   const h=H(),p=P();
+  if(SCJ.vouivre&&h.pouvoir==="cartes"){ // Maëlys : pas de paquet à elle, seulement ses 2 cartes comme les autres
+    const sp=n=>p.spec.find(x=>x[0]===n), mo=sp("Modélisation"), vo=sp("Voler la magie"), la=sp("Langue des montagnes"), ix=x=>"s"+p.spec.indexOf(x);
+    return `<div class="sec"><h2>Magie</h2>${vTablePuissances()}
+    ${mo?`<div class="card"><h3>Modélisation (${mo[1]} %)</h3><p class="small">Sans modélisation, c'est le MJ qui décrit le résultat de votre carte… parfois surprenant. Un jet réussi vous permet de donner à l'effet la forme exacte que vous voulez, voire de le renforcer.</p><button class="btn" data-act="roll" data-k="${ix(mo)}">🎲 Modélisation</button></div>`:""}
+    ${vo?`<div class="card"><h3>Voler la magie (${vo[1]} %)</h3><p class="small">Un talent rare de miséricordieuse : arracher sa magie à un autre. Le MJ vous dira quand ce jet peut servir.</p><button class="btn" data-act="roll" data-k="${ix(vo)}">🎲 Voler la magie</button></div>`:""}
+    ${la?`<div class="card"><h3>Langue des montagnes (${la[1]} %)</h3><p class="small">Quelques rudiments de la langue des sorcières du Kohest, appris pour mieux les traquer.</p><button class="btn" data-act="roll" data-k="${ix(la)}">🎲 Langue des montagnes</button></div>`:""}
+    </div>`;
+  }
+  const html=vPouvoirHeros(h,p);
+  return SCJ.vouivre?html.replace("</h2>","</h2>"+vTablePuissances()):html;
+}
+function vPouvoirHeros(h,p){
   const atout=h.atout?`<div class="card"><h3>${esc(h.atout[0])}</h3><p class="small" style="margin:4px 0 0">${esc(h.atout[1])}</p></div>`:"";
   if(h.pouvoir==="noble"){
     return `<div class="sec"><h2>Rang & fortune</h2>${atout}
@@ -400,7 +425,6 @@ function vPouvoir(){
       <div class="blk read"><b class="lab">${su.nom} : ${su.dom}</b>Puissance d'un ${p.sel.val} : <i>« ${esc(su.fx[ri])} »</i>, ou un effet de même ampleur.</div>
       <p class="small muted">Décrivez au MJ l'effet que vous voulez. Sans modélisation, c'est lui qui décrit le résultat… parfois surprenant. Réussir un jet de Modélisation (${p.spec[0]?p.spec[0][1]:60} %) vous permet de donner à l'effet la forme exacte que vous voulez, voire de le renforcer.</p>
       <div class="row"><button class="btn p" data-act="play">J'ai joué cette carte</button><button class="btn" data-act="roll" data-k="s0">🎲 Modélisation</button></div>
-      ${p.spec[2]&&p.spec[2][0]==="Affinité magique"?`<div class="blk"><b class="lab">Affinité magique (${p.spec[2][1]} %)</b>Après un échec lié à la magie, vous pouvez tenter ce jet : son résultat remplace l'échec.<div class="row" style="margin-top:6px"><button class="btn s" data-act="roll" data-k="s2">🎲 Affinité magique</button><button class="btn s" data-act="roll" data-k="s1">🎲 Voler la magie (${p.spec[1][1]} %)</button></div></div>`:""}
       ${p.jouees.length?`<div class="hr"></div><p class="small" style="margin:0 0 4px">Déjà jouées <span class="muted">(touchez une carte pour la corriger ou la retirer)</span> :</p>
       <div>${p.jouees.map((c,i)=>`<button class="pill jcard ${c==="JOKER"?"":(/[♦♥]/.test(c)?"redc":"")}" data-act="jedit" data-i="${i}">${c==="JOKER"?"🃏 Joker":esc(c)}</button>`).join("")}</div>
       <button class="btn s" style="margin-top:8px;width:100%" data-act="undo">↶ Annuler la dernière carte (${esc(p.jouees[p.jouees.length-1]==="JOKER"?"Joker":p.jouees[p.jouees.length-1])})</button>`:""}
@@ -622,7 +646,9 @@ function vCarte(){
   const ls=lieuxTries(), ps=piecesTries(), cur=L.found[L.cur]?L.cur:null, seg=L.seg==="pieces"?"pieces":"carte";
   let h=`<div class="sec"><h2>Enquête <small class="muted" style="font-size:.8rem;font-weight:400">· ${esc(SCJ.nom)}</small></h2>
   <div class="card"><p class="small muted" style="margin:0 0 8px">Quand vous découvrez un lieu ou un document, le MJ vous donne un code à 3 chiffres.</p>
-    <div class="row"><input id="lcode" class="codein grow" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="···" aria-label="Code donné par le MJ"><button class="btn p" data-act="lunlock" style="min-height:56px">Révéler</button></div></div>
+    <div class="row"><input id="lcode" class="codein grow" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" placeholder="···" aria-label="Code donné par le MJ"><button class="btn p" data-act="lunlock" style="min-height:56px">Révéler</button></div></div>`;
+  if(SCJ.carteApresCode&&!ls.length&&!ps.length) return h+`</div>`; // (MJ) rien à voir avant le premier code
+  h+=`
   <div class="seg"><button class="${seg==="carte"?"on":""}" data-act="lseg" data-s="carte">🗺️ Carte · ${ls.length}</button><button class="${seg==="pieces"?"on":""}" data-act="lseg" data-s="pieces">📜 Pièces · ${ps.length}</button></div>`;
   if(seg==="carte"){
     h+=`<div class="mapwrap" id="regionMap" style="aspect-ratio:10/7"></div><p class="small muted" style="margin:-6px 2px 10px">Touchez la carte pour l'agrandir. <button class="btn s" data-act="monde" style="margin-left:4px">🌍 Carte du monde</button></p>
