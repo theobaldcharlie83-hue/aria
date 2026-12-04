@@ -266,7 +266,7 @@ const SCENARIOS={
   "academie":{nom:"L'Académie d'Aria",json:"lieux-academie.json",lkey:"aria-lieux-v1-academie",ckey:"aria-carnet-v1-academie",heros:["colin","morozny","ambroise","maelys"],
     vouivre:true,      // (MJ) 2 cartes chacun, tirées en vrai autour de la table : la table des puissances en tête de l'onglet Pouvoir
     carteApresCode:true, // (MJ) onglet Enquête vide jusqu'au premier code (celui d'Aria)
-    ic:{aria:"🏰",manoir:"🏚️",ruelle:"🌧️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
+    ic:{aria:"🏰",manoir:"🏚️",academie:"🎓",dortoir:"🛏️",ombres:"🏮",octaline:"🚪",arbalete:"⛲",souterrain:"🕳️",sanctuaire:"🕯️"}}
 };
 const SC=(()=>{ const q=new URLSearchParams(location.search).get("sc"); let d=null; try{d=localStorage.getItem("aria-sc");}catch(e){}
   const n=SCENARIOS[q]?q:SCENARIOS[d]?d:"jours-de-peste"; try{localStorage.setItem("aria-sc",n);}catch(e){} return n; })();
@@ -398,11 +398,12 @@ function vPouvoir(){
     ${mo?`<div class="card"><h3>Modélisation (${mo[1]} %)</h3><p class="small">Sans modélisation, c'est le MJ qui décrit le résultat de votre carte… parfois surprenant. Un jet réussi vous permet de donner à l'effet la forme exacte que vous voulez, voire de le renforcer.</p><button class="btn" data-act="roll" data-k="${ix(mo)}">🎲 Modélisation</button></div>`:""}
     ${vo?`<div class="card"><h3>Voler la magie (${vo[1]} %)</h3><p class="small">Un talent rare de miséricordieuse : arracher sa magie à un autre. Le MJ vous dira quand ce jet peut servir.</p><button class="btn" data-act="roll" data-k="${ix(vo)}">🎲 Voler la magie</button></div>`:""}
     ${la?`<div class="card"><h3>Langue des montagnes (${la[1]} %)</h3><p class="small">Quelques rudiments de la langue des sorcières du Kohest, appris pour mieux les traquer.</p><button class="btn" data-act="roll" data-k="${ix(la)}">🎲 Langue des montagnes</button></div>`:""}
-    </div>`;
+    ${vArmes(h)}</div>`;
   }
   const html=vPouvoirHeros(h,p);
   return SCJ.vouivre?html.replace("</h2>","</h2>"+vTablePuissances()):html;
 }
+const vArmes=h=>`<div class="card"><h3>Combat</h3><p class="small">Combat rapproché ${P().comp[1]} % · à distance ${P().comp[2]} % · Esquiver ${P().comp[8]} %.</p><div class="row">${h.armes.map(a=>`<button class="btn" data-act="dmg" data-d="${a[1]}">${esc(a[0])} ${a[1]}</button>`).join("")}</div><div id="dmgOut" class="dice" style="margin-top:8px"></div></div>`;
 function vPouvoirHeros(h,p){
   const atout=h.atout?`<div class="card"><h3>${esc(h.atout[0])}</h3><p class="small" style="margin:4px 0 0">${esc(h.atout[1])}</p></div>`:"";
   if(h.pouvoir==="noble"){
